@@ -1,0 +1,38 @@
+name: GalaxyCraft
+version: '${project.version}'
+main: dev.galaxycraft.GalaxyCraft
+api-version: '1.21'
+description: Explore the galaxy, open loot crates, trade and fight for one-of-a-kind gear.
+author: GalaxyCraft
+
+commands:
+  galaxy:
+    description: GalaxyCraft main/admin command
+    aliases: [gx, gc]
+    usage: /galaxy help
+  planet:
+    description: Open the star map or travel to a planet
+    aliases: [planets, starmap]
+    usage: /planet [list|travel <planet>]
+    permission: galaxycraft.planet
+  trade:
+    description: Trade safely with another player
+    usage: /trade <player> | /trade accept <player> | /trade deny <player>
+    permission: galaxycraft.trade
+  forge:
+    description: Forge loot crates from Star Fragments
+    usage: /forge [crate]
+    permission: galaxycraft.forge
+
+permissions:
+  galaxycraft.admin:
+    description: Give items/crates, reset uniques, reload configs
+    default: op
+  galaxycraft.planet:
+    default: true
+  galaxycraft.trade:
+    default: true
+  galaxycraft.forge:
+    default: true
+  galaxycraft.travel.bypasscooldown:
+    default: op

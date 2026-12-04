@@ -1,0 +1,55 @@
+# ============================================
+#  GalaxyCraft - loot crates
+#
+#  Right-click a crate item to open it.
+#  forge-cost: Star Fragments needed to make one with /forge (0 = can't be forged)
+#  rewards:    item-id, amount, weight (higher weight = more common)
+#  One-of-a-kind items are skipped automatically once someone owns them.
+# ============================================
+crates:
+
+  starter_pod:
+    name: "&aSupply Pod"
+    material: CHEST
+    forge-cost: 16
+    description:
+      - "Basic supplies for new explorers."
+    rewards:
+      - {item: star_fragment, amount: 8, weight: 40}
+      - {item: plasma_cutter, amount: 1, weight: 25}
+      - {item: oxygen_mask, amount: 1, weight: 20}
+      - {item: astro_chestplate, amount: 1, weight: 10}
+      - {item: ion_blade, amount: 1, weight: 5}
+
+  nebula_cache:
+    name: "&5Nebula Cache"
+    material: ENDER_CHEST
+    forge-cost: 64
+    description:
+      - "Salvaged from a drifting nebula."
+    rewards:
+      - {item: star_fragment, amount: 24, weight: 20}
+      - {item: ion_blade, amount: 1, weight: 25}
+      - {item: cryo_saber, amount: 1, weight: 15}
+      - {item: photon_bow, amount: 1, weight: 15}
+      - {item: gravity_boots, amount: 1, weight: 12}
+      - {item: nebula_reaver, amount: 1, weight: 4}
+      - {item: nova_helm, amount: 1, weight: 4}
+      - {item: dark_matter_pickaxe, amount: 3, weight: 3}
+
+  relic_vault:
+    name: "&d&lAncient Relic Vault"
+    material: PURPLE_SHULKER_BOX
+    forge-cost: 256
+    description:
+      - "Sealed by a long-dead civilisation."
+      - "&dMay contain a ONE OF A KIND relic!"
+    rewards:
+      - {item: nebula_reaver, amount: 1, weight: 25}
+      - {item: nova_helm, amount: 1, weight: 25}
+      - {item: dark_matter_pickaxe, amount: 1, weight: 20}
+      - {item: cryo_saber, amount: 1, weight: 20}
+      - {item: singularity_edge, amount: 1, weight: 2}
+      - {item: quasar_longbow, amount: 1, weight: 2}
+      - {item: crown_of_andromeda, amount: 1, weight: 2}
+      - {item: event_horizon_plate, amount: 1, weight: 2}

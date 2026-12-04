@@ -1,0 +1,165 @@
+# ============================================
+#  GalaxyCraft - custom items
+#
+#  material:    any Minecraft material name
+#  rarity:      COMMON, UNCOMMON, RARE, EPIC, LEGENDARY, MYTHIC
+#  damage:      extra damage added to every hit (weapons)
+#  defense:     damage reduction points (armor, see config.yml)
+#  abilities:   ABILITY:chance  -> rolled on every hit
+#               LIGHTNING, FIRE, FREEZE, LIFESTEAL, VOID_PULL, SHOCKWAVE, CRIT, BLIND
+#  effects:     potion_effect:level  -> applied while worn / held
+#  enchants:    enchantment:level
+#  oxygen:      true = lets the wearer breathe on airless planets
+#  unique:      true = ONE OF A KIND. Only one can ever exist on the server.
+# ============================================
+items:
+
+  # ---------- Materials ----------
+  star_fragment:
+    name: "Star Fragment"
+    material: PRISMARINE_CRYSTALS
+    rarity: UNCOMMON
+    glow: true
+    description:
+      - "Crystallised starlight."
+      - "Trade it, or use /forge to make crates."
+
+  # ---------- Weapons ----------
+  plasma_cutter:
+    name: "Plasma Cutter"
+    material: IRON_SWORD
+    rarity: UNCOMMON
+    damage: 2
+    abilities: ["FIRE:0.15"]
+    description: ["Standard issue for asteroid miners."]
+
+  ion_blade:
+    name: "Ion Blade"
+    material: DIAMOND_SWORD
+    rarity: RARE
+    damage: 3
+    abilities: ["LIGHTNING:0.10"]
+    description: ["Crackles with charged particles."]
+
+  cryo_saber:
+    name: "Cryo Saber"
+    material: DIAMOND_SWORD
+    rarity: EPIC
+    damage: 4
+    abilities: ["FREEZE:0.25", "CRIT:0.10"]
+    description: ["Forged in the ice rings of Glacius."]
+
+  photon_bow:
+    name: "Photon Bow"
+    material: BOW
+    rarity: EPIC
+    damage: 3
+    abilities: ["FIRE:0.30"]
+    enchants: ["power:3"]
+    description: ["Fires arrows of condensed light."]
+
+  nebula_reaver:
+    name: "Nebula Reaver"
+    material: NETHERITE_AXE
+    rarity: LEGENDARY
+    damage: 6
+    abilities: ["LIFESTEAL:0.30", "SHOCKWAVE:0.10"]
+    glow: true
+    description: ["Drinks the life of those it cleaves."]
+
+  singularity_edge:
+    name: "Singularity Edge"
+    material: NETHERITE_SWORD
+    rarity: MYTHIC
+    unique: true
+    damage: 9
+    abilities: ["VOID_PULL:0.25", "LIGHTNING:0.20", "LIFESTEAL:0.20"]
+    enchants: ["sharpness:5"]
+    glow: true
+    unbreakable: true
+    description:
+      - "A blade folded around a collapsed star."
+      - "Light itself bends toward its edge."
+
+  quasar_longbow:
+    name: "Quasar Longbow"
+    material: CROSSBOW
+    rarity: MYTHIC
+    unique: true
+    damage: 7
+    abilities: ["LIGHTNING:0.35", "CRIT:0.25"]
+    enchants: ["quick_charge:3", "piercing:4"]
+    glow: true
+    unbreakable: true
+    description:
+      - "Each bolt carries the fury of a quasar."
+
+  # ---------- Armor ----------
+  oxygen_mask:
+    name: "Oxygen Mask"
+    material: LEATHER_HELMET
+    rarity: UNCOMMON
+    defense: 1
+    oxygen: true
+    description: ["Lets you breathe on airless worlds."]
+
+  astro_chestplate:
+    name: "Astro Chestplate"
+    material: IRON_CHESTPLATE
+    rarity: RARE
+    defense: 3
+    description: ["Reinforced spacesuit plating."]
+
+  gravity_boots:
+    name: "Gravity Boots"
+    material: IRON_BOOTS
+    rarity: EPIC
+    defense: 2
+    effects: ["jump_boost:1", "speed:0"]
+    enchants: ["feather_falling:4"]
+    description: ["Gravity is more of a suggestion."]
+
+  nova_helm:
+    name: "Nova Helm"
+    material: DIAMOND_HELMET
+    rarity: LEGENDARY
+    defense: 4
+    oxygen: true
+    effects: ["night_vision:0"]
+    glow: true
+    description: ["See through the darkest nebula."]
+
+  crown_of_andromeda:
+    name: "Crown of Andromeda"
+    material: GOLDEN_HELMET
+    rarity: MYTHIC
+    unique: true
+    defense: 6
+    oxygen: true
+    effects: ["night_vision:0", "regeneration:0", "strength:0"]
+    glow: true
+    unbreakable: true
+    description:
+      - "Worn by the last emperor of Andromeda."
+
+  event_horizon_plate:
+    name: "Event Horizon Plate"
+    material: NETHERITE_CHESTPLATE
+    rarity: MYTHIC
+    unique: true
+    defense: 8
+    effects: ["resistance:0"]
+    glow: true
+    unbreakable: true
+    description:
+      - "Nothing that hits it ever comes back."
+
+  # ---------- Tools ----------
+  dark_matter_pickaxe:
+    name: "Dark Matter Pickaxe"
+    material: NETHERITE_PICKAXE
+    rarity: LEGENDARY
+    effects: ["haste:1"]
+    enchants: ["efficiency:5", "fortune:3"]
+    glow: true
+    description: ["Mines through reality itself."]
