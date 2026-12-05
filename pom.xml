@@ -11,7 +11,6 @@
     <name>GalaxyCraft</name>
 
     <properties>
-        <java.version>21</java.version>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
@@ -34,20 +33,24 @@
 
     <build>
         <finalName>GalaxyCraft-${project.version}</finalName>
+        <!-- All files are in the top folder of the repository -->
+        <sourceDirectory>${project.basedir}</sourceDirectory>
         <resources>
             <resource>
-                <directory>src/main/resources</directory>
+                <directory>${project.basedir}</directory>
                 <filtering>true</filtering>
                 <includes>
                     <include>plugin.yml</include>
                 </includes>
             </resource>
             <resource>
-                <directory>src/main/resources</directory>
+                <directory>${project.basedir}</directory>
                 <filtering>false</filtering>
-                <excludes>
-                    <exclude>plugin.yml</exclude>
-                </excludes>
+                <includes>
+                    <include>config.yml</include>
+                    <include>items.yml</include>
+                    <include>crates.yml</include>
+                </includes>
             </resource>
         </resources>
         <plugins>
@@ -57,6 +60,9 @@
                 <version>3.13.0</version>
                 <configuration>
                     <release>21</release>
+                    <includes>
+                        <include>*.java</include>
+                    </includes>
                 </configuration>
             </plugin>
         </plugins>
