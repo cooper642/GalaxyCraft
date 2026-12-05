@@ -17,7 +17,7 @@ cd GalaxyCraft
 mvn package
 ```
 
-The plugin appears at `target/GalaxyCraft-0.1.0.jar`.
+The plugin appears at `target/GalaxyCraft-0.3.0.jar`.
 
 **No Java/Maven on your computer?** Push this folder to a GitHub repository. The included workflow
 (`.github/workflows/build.yml`) builds it automatically. Open the **Actions** tab, click the latest run,
@@ -27,7 +27,7 @@ IntelliJ IDEA (free Community edition) also works: *Open* the folder, then run *
 
 ## 2. Install
 
-1. Put `GalaxyCraft-0.1.0.jar` in your server's `plugins/` folder.
+1. Put `GalaxyCraft-0.3.0.jar` in your server's `plugins/` folder.
 2. Start the server once. It creates `plugins/GalaxyCraft/` with `config.yml`, `items.yml` and `crates.yml`.
 3. Edit those files however you like, then run `/galaxy reload` (or restart).
 
@@ -77,6 +77,51 @@ When a player kills another player:
 - With `keepInventory` **on**: one-of-a-kind items **always** drop, and each other Rare+ custom item has a
   25% chance to drop. (All configurable in `config.yml` under `pvp:`.)
 
+### Mythic Relics: `/mythics`
+A menu showing every one-of-a-kind item: whether it has been found yet, who found it first, and who was
+**last seen holding it**. The server checks online players' inventories and ender chests every 10 seconds.
+
+### Auction House: `/ah`
+- Hold an item and type `/ah sell <price>` to list it for that many Star Fragments.
+- `/ah` opens the market. Click an item to buy it (with a confirm screen), or click your own to take it back.
+- When something sells, the seller gets paid instantly if they're online; otherwise the money waits in their
+  **Collection Box** (`/ah collect`, or the ender chest button in the menu).
+- Unsold items come back after 48 hours. Max 5 listings each, 5% sales tax. (All in `config.yml` under `auction:`)
+- Legendary and one-of-a-kind listings get announced to the server.
+
+### Villager Recruiter: `/recruit`
+Pick a job (Librarian, Farmer, Armorer, ...) and pay Star Fragments, and a villager with that job appears where you
+stand. Its job is locked so it keeps its trades. Default 32 fragments, Librarian 64, Cleric 48 (`villagers:` in config).
+
+### Galaxy Station: `/station`
+A hub floating in space, built automatically the first time the server starts. It has a **launch pad for every planet**:
+step on one to warp there. New players start at the station, and players respawn there when they die (unless they
+have a bed). It's a safe zone that nobody can break, and if you fall off you're put back in the middle.
+If you add planets later, run `/galaxy station rebuild` to rebuild the pads.
+
+### Planet bosses: `bosses.yml`
+Every few minutes, a boss spawns near players on its planet, with a boss health bar and special attacks:
+- **Magma Titan** (Ember-9): fireballs, ground slams, magma cube minions
+- **Lunar Colossus** (Lunara): crushing leaps, ground slams, minions
+- **Void Wraith** (Void Expanse): lightning storms, void pull, endermite minions
+
+Bosses drop lots of Star Fragments and crates. The player who dealt the most damage has a chance to win an
+unclaimed **ONE OF A KIND** relic. Admins can use `/galaxy boss spawn <boss>` to test them.
+
+### Daily rewards: `/daily`
+One reward per day. Coming back on days in a row builds a streak with more fragments each day (5 → 25), and every
+7-day streak gives a free Nebula Cache.
+
+### Bounties: `/bounty <player> <amount>`
+Pay Star Fragments to put a bounty on someone. Whoever defeats them collects all of it. `/bounty` lists the most wanted.
+
+### Leaderboards: `/top`
+Top explorers, richest players, mythic hoarders, boss slayers, bounty hunters and best daily streaks.
+
+### Safe zones
+No PvP on Terra Prime (your main world) or the Galaxy Station. Change which worlds are safe under `safe-zones:` in
+config.yml. After a PvP hit you can't warp away for 10 seconds, so nobody can escape mid-fight.
+
 ---
 
 ## Commands
@@ -88,6 +133,15 @@ When a player kills another player:
 | `/trade <player>` | everyone | Send a trade request |
 | `/trade accept\|deny <player>` | everyone | Answer a request |
 | `/forge [crate]` | everyone | Forge crates from Star Fragments |
+| `/ah`, `/ah sell <price>`, `/ah mine`, `/ah collect` | everyone | Auction House |
+| `/mythics` | everyone | Who has each one-of-a-kind relic |
+| `/recruit` | everyone | Buy a villager with a chosen job |
+| `/station` | everyone | Back to the Galaxy Station |
+| `/daily` | everyone | Daily reward |
+| `/bounty`, `/bounty <player> <amount>` | everyone | Wanted list / place a bounty |
+| `/top` | everyone | Leaderboards |
+| `/galaxy boss spawn <boss>` / `killall` | op | Test or clear bosses |
+| `/galaxy station rebuild` | op | Rebuild the station's launch pads |
 | `/galaxy give <player> <item> [amount]` | op | Give a custom item |
 | `/galaxy crate <player> <crate> [amount]` | op | Give crates |
 | `/galaxy items` / `crates` / `uniques` | op | List everything |
@@ -117,3 +171,6 @@ Then add it to a crate in `crates.yml` with a weight, and run `/galaxy reload`.
 ## Data files
 - `uniques.yml`: which one-of-a-kind items exist and who first claimed them
 - `players.yml`: which planets each player has discovered
+- `auctions.yml`: Auction House listings and Collection Boxes
+- `bosses.yml`: boss settings (you can edit these)
+- `station.yml`, `stats.yml`, `daily.yml`, `bounties.yml`: saved data

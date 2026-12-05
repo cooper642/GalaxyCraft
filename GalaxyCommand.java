@@ -68,6 +68,24 @@ public class GalaxyCommand implements TabExecutor {
                 Text.msg(sender, ok ? "&a" + args[2] + " can be found again. &7(Any old copy still in the world is NOT removed.)"
                         : "&c" + args[2] + " hasn't been claimed.");
             }
+            case "boss" -> {
+                if (args.length >= 2 && args[1].equalsIgnoreCase("killall")) {
+                    Text.msg(sender, "Removed " + plugin.bosses().killAll() + " boss(es).");
+                } else if (args.length >= 3 && args[1].equalsIgnoreCase("spawn") && sender instanceof Player p) {
+                    Text.msg(sender, plugin.bosses().spawnNear(args[2], p) ? "&aBoss spawned!" : "&cUnknown boss or planet.");
+                } else {
+                    Text.msg(sender, "&cUsage: /galaxy boss spawn <boss|planet>  |  /galaxy boss killall");
+                    sender.sendMessage(Text.c("  &7Bosses: " + String.join(", ", plugin.bosses().ids())));
+                }
+            }
+            case "station" -> {
+                if (args.length >= 2 && args[1].equalsIgnoreCase("rebuild")) {
+                    plugin.station().build();
+                    Text.msg(sender, "&aGalaxy Station rebuilt (launch pads match your planets).");
+                } else {
+                    Text.msg(sender, "&cUsage: /galaxy station rebuild");
+                }
+            }
             case "reload" -> {
                 plugin.reloadAll();
                 Text.msg(sender, "&aGalaxyCraft reloaded.");
@@ -124,11 +142,20 @@ public class GalaxyCommand implements TabExecutor {
         s.sendMessage(Text.c("  &e/planet &7- open the star map and warp to planets"));
         s.sendMessage(Text.c("  &e/trade <player> &7- trade safely with another player"));
         s.sendMessage(Text.c("  &e/forge [crate] &7- turn Star Fragments into loot crates"));
+        s.sendMessage(Text.c("  &e/ah &7- Auction House (&e/ah sell <price>&7 to sell)"));
+        s.sendMessage(Text.c("  &e/mythics &7- see every one-of-a-kind relic and who has it"));
+        s.sendMessage(Text.c("  &e/recruit &7- buy a villager with the job you want"));
+        s.sendMessage(Text.c("  &e/station &7- back to the Galaxy Station"));
+        s.sendMessage(Text.c("  &e/daily &7- claim your daily reward"));
+        s.sendMessage(Text.c("  &e/bounty [player amount] &7- see or place bounties"));
+        s.sendMessage(Text.c("  &e/top &7- leaderboards"));
         if (s.hasPermission("galaxycraft.admin")) {
             s.sendMessage(Text.c("  &c/galaxy give <player> <item> [amount]"));
             s.sendMessage(Text.c("  &c/galaxy crate <player> <crate> [amount]"));
             s.sendMessage(Text.c("  &c/galaxy items | crates | uniques"));
             s.sendMessage(Text.c("  &c/galaxy unique reset <item>"));
+            s.sendMessage(Text.c("  &c/galaxy boss spawn <boss|planet> | killall"));
+            s.sendMessage(Text.c("  &c/galaxy station rebuild"));
             s.sendMessage(Text.c("  &c/galaxy reload"));
         }
     }
@@ -146,7 +173,13 @@ public class GalaxyCommand implements TabExecutor {
         List<String> out = new ArrayList<>();
         if (!sender.hasPermission("galaxycraft.admin")) return out;
         if (args.length == 1) {
-            out.addAll(List.of("help", "give", "crate", "items", "crates", "uniques", "unique", "reload"));
+            out.addAll(List.of("help", "give", "crate", "items", "crates", "uniques", "unique", "boss", "station", "reload"));
+        } else if (args.length == 2 && args[0].equalsIgnoreCase("boss")) {
+            out.addAll(List.of("spawn", "killall"));
+        } else if (args.length == 3 && args[0].equalsIgnoreCase("boss")) {
+            out.addAll(plugin.bosses().ids());
+        } else if (args.length == 2 && args[0].equalsIgnoreCase("station")) {
+            out.add("rebuild");
         } else if (args.length == 2 && (args[0].equalsIgnoreCase("give") || args[0].equalsIgnoreCase("crate"))) {
             return null; // player names
         } else if (args.length == 2 && args[0].equalsIgnoreCase("unique")) {

@@ -23,6 +23,35 @@ commands:
     description: Forge loot crates from Star Fragments
     usage: /forge [crate]
     permission: galaxycraft.forge
+  mythics:
+    description: See every one-of-a-kind relic and who has it
+    aliases: [relics, uniques]
+    permission: galaxycraft.mythics
+  ah:
+    description: Auction House
+    aliases: [auction, auctionhouse]
+    usage: /ah | /ah sell <price> | /ah mine | /ah collect
+    permission: galaxycraft.auction
+  recruit:
+    description: Buy a villager with the job you want
+    aliases: [villagers]
+    permission: galaxycraft.recruit
+  station:
+    description: Go back to the Galaxy Station
+    aliases: [hub, spawn]
+    permission: galaxycraft.station
+  daily:
+    description: Claim your daily reward
+    permission: galaxycraft.daily
+  bounty:
+    description: See or place bounties
+    aliases: [bounties, wanted]
+    usage: /bounty | /bounty <player> <amount>
+    permission: galaxycraft.bounty
+  top:
+    description: Leaderboards
+    aliases: [leaderboard, leaderboards]
+    permission: galaxycraft.top
 
 permissions:
   galaxycraft.admin:
@@ -36,3 +65,17 @@ permissions:
     default: true
   galaxycraft.travel.bypasscooldown:
     default: op
+  galaxycraft.mythics:
+    default: true
+  galaxycraft.auction:
+    default: true
+  galaxycraft.recruit:
+    default: true
+  galaxycraft.station:
+    default: true
+  galaxycraft.daily:
+    default: true
+  galaxycraft.bounty:
+    default: true
+  galaxycraft.top:
+    default: true

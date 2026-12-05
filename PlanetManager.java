@@ -162,6 +162,7 @@ public class PlanetManager {
     }
 
     public void travel(Player player, Planet planet) {
+        if (dev.galaxycraft.combat.SafeZoneListener.blockIfInCombat(plugin, player)) return;
         long now = System.currentTimeMillis();
         long cd = plugin.getConfig().getLong("travel.cooldown-seconds", 30) * 1000L;
         Long last = cooldowns.get(player.getUniqueId());
@@ -211,6 +212,25 @@ public class PlanetManager {
             if (l != null) return l;
         }
         return w.getSpawnLocation().add(0.5, 0, 0.5);
+    }
+
+    /** A safe spot to stand somewhere between minR and maxR blocks from (cx, cz), or null. */
+    public Location landingNear(World w, int cx, int cz, int minR, int maxR) {
+        ThreadLocalRandom r = ThreadLocalRandom.current();
+        for (int attempt = 0; attempt < 12; attempt++) {
+            double ang = r.nextDouble(Math.PI * 2);
+            double dist = minR + r.nextDouble(Math.max(1, maxR - minR));
+            Location l = safeSpot(w, cx + (int) (Math.cos(ang) * dist), cz + (int) (Math.sin(ang) * dist));
+            if (l != null) return l;
+        }
+        return null;
+    }
+
+    /** How many planets each player has discovered. */
+    public Map<UUID, Integer> discoveryCounts() {
+        Map<UUID, Integer> out = new HashMap<>();
+        for (Map.Entry<UUID, Set<String>> e : discovered.entrySet()) out.put(e.getKey(), e.getValue().size());
+        return out;
     }
 
     private Location safeSpot(World w, int x, int z) {

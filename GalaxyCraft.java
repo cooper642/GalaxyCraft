@@ -1,16 +1,26 @@
 package dev.galaxycraft;
 
+import dev.galaxycraft.auction.AuctionHouse;
+import dev.galaxycraft.bosses.BossManager;
+import dev.galaxycraft.bounties.Bounties;
 import dev.galaxycraft.combat.CombatListener;
+import dev.galaxycraft.combat.SafeZoneListener;
+import dev.galaxycraft.commands.ExtraCommands;
 import dev.galaxycraft.commands.GalaxyCommand;
 import dev.galaxycraft.commands.PlayerCommands;
 import dev.galaxycraft.crates.CrateListener;
 import dev.galaxycraft.crates.CrateManager;
 import dev.galaxycraft.items.ItemRegistry;
 import dev.galaxycraft.items.UniqueRegistry;
+import dev.galaxycraft.mythics.MythicsMenu;
 import dev.galaxycraft.planets.PlanetListener;
 import dev.galaxycraft.planets.PlanetManager;
+import dev.galaxycraft.rewards.DailyRewards;
+import dev.galaxycraft.station.SpaceStation;
+import dev.galaxycraft.stats.Stats;
 import dev.galaxycraft.trade.TradeListener;
 import dev.galaxycraft.trade.TradeManager;
+import dev.galaxycraft.villagers.Recruiter;
 import org.bukkit.NamespacedKey;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.command.TabExecutor;
@@ -32,6 +42,14 @@ public final class GalaxyCraft extends JavaPlugin {
     private CrateManager crates;
     private PlanetManager planets;
     private TradeManager trades;
+    private MythicsMenu mythics;
+    private AuctionHouse auctions;
+    private Recruiter recruiter;
+    private BossManager bosses;
+    private SpaceStation station;
+    private Stats stats;
+    private DailyRewards daily;
+    private Bounties bounties;
 
     @Override
     public void onEnable() {
@@ -43,28 +61,60 @@ public final class GalaxyCraft extends JavaPlugin {
         saveDefaultConfig();
         saveIfMissing("items.yml");
         saveIfMissing("crates.yml");
+        saveIfMissing("bosses.yml");
 
         uniques = new UniqueRegistry(this);
         items = new ItemRegistry(this);
         crates = new CrateManager(this);
         planets = new PlanetManager(this);
         trades = new TradeManager(this);
+        mythics = new MythicsMenu(this);
+        auctions = new AuctionHouse(this);
+        recruiter = new Recruiter(this);
+        stats = new Stats(this);
+        daily = new DailyRewards(this);
+        bounties = new Bounties(this);
+        bosses = new BossManager(this);
+        station = new SpaceStation(this);
         loadContent();
+        station.load();
 
         PluginManager pm = getServer().getPluginManager();
         pm.registerEvents(new CombatListener(this), this);
         pm.registerEvents(new CrateListener(this), this);
         pm.registerEvents(new PlanetListener(this), this);
         pm.registerEvents(new TradeListener(this), this);
+        pm.registerEvents(mythics, this);
+        pm.registerEvents(auctions, this);
+        pm.registerEvents(recruiter, this);
+        pm.registerEvents(new SafeZoneListener(this), this);
+        pm.registerEvents(bosses, this);
+        pm.registerEvents(station, this);
+        pm.registerEvents(stats, this);
+        pm.registerEvents(daily, this);
+        pm.registerEvents(bounties, this);
 
         register("galaxy", new GalaxyCommand(this));
         PlayerCommands playerCommands = new PlayerCommands(this);
         register("planet", playerCommands);
         register("trade", playerCommands);
         register("forge", playerCommands);
+        ExtraCommands extra = new ExtraCommands(this);
+        register("mythics", extra);
+        register("ah", extra);
+        register("recruit", extra);
+        register("station", extra);
+        register("daily", extra);
+        register("bounty", extra);
+        register("top", extra);
 
         // Gear effects, planet gravity and oxygen - once per second.
         getServer().getScheduler().runTaskTimer(this, planets::tick, 20L, 20L);
+        // Track who holds each mythic (every 10s) and return expired auctions (every minute).
+        getServer().getScheduler().runTaskTimer(this, mythics::scan, 100L, 200L);
+        getServer().getScheduler().runTaskTimer(this, auctions::expireTick, 600L, 1200L);
+        getServer().getScheduler().runTaskTimer(this, bosses::tick, 40L, 20L);
+        getServer().getScheduler().runTaskTimer(this, stats::scan, 200L, 600L);
 
         getLogger().info("GalaxyCraft enabled - the galaxy awaits!");
     }
@@ -73,6 +123,9 @@ public final class GalaxyCraft extends JavaPlugin {
     public void onDisable() {
         if (trades != null) trades.cancelAll();
         if (planets != null) planets.saveData();
+        if (auctions != null) auctions.save();
+        if (bosses != null) bosses.shutdown();
+        if (stats != null) stats.save();
         if (uniques != null) uniques.save();
     }
 
@@ -80,6 +133,7 @@ public final class GalaxyCraft extends JavaPlugin {
         items.load();
         crates.load();
         planets.load();
+        bosses.load();
     }
 
     public void reloadAll() {
@@ -112,4 +166,12 @@ public final class GalaxyCraft extends JavaPlugin {
     public CrateManager crates() { return crates; }
     public PlanetManager planets() { return planets; }
     public TradeManager trades() { return trades; }
+    public MythicsMenu mythics() { return mythics; }
+    public AuctionHouse auctions() { return auctions; }
+    public Recruiter recruiter() { return recruiter; }
+    public BossManager bosses() { return bosses; }
+    public SpaceStation station() { return station; }
+    public Stats stats() { return stats; }
+    public DailyRewards daily() { return daily; }
+    public Bounties bounties() { return bounties; }
 }

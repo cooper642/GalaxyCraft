@@ -242,6 +242,23 @@ public class ItemRegistry {
         return it;
     }
 
+    /** The currency item (Star Fragments by default). Can be null if it was removed from items.yml. */
+    public CustomItemDef currency() {
+        return get(plugin.getConfig().getString("currency-item", "star_fragment"));
+    }
+
+    /** Gives currency in full stacks; anything that doesn't fit drops at the player's feet. */
+    public void giveCurrency(org.bukkit.entity.Player p, int amount) {
+        CustomItemDef c = currency();
+        if (c == null) return;
+        int max = c.material().getMaxStackSize();
+        while (amount > 0) {
+            int n = Math.min(max, amount);
+            dev.galaxycraft.util.Gui.give(p, create(c, n));
+            amount -= n;
+        }
+    }
+
     /** Counts how many of a custom item a player is carrying. */
     public int count(org.bukkit.inventory.PlayerInventory inv, String id) {
         int total = 0;

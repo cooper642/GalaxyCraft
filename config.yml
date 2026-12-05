@@ -32,6 +32,49 @@ trade:
   max-distance: 25
   request-timeout-seconds: 60
 
+safe-zones:
+  # Worlds where players can't hurt each other. The Galaxy Station is always safe.
+  # "world" is Terra Prime (your main world).
+  worlds: [world]
+  # After a PvP hit, players can't warp away (/station, /planet, launch pads) for this long.
+  combat-tag-seconds: 10
+
+station:
+  enabled: true
+  world: galaxy_station
+  # Send players to the station when they die (unless they have a bed or respawn anchor).
+  respawn-here: true
+
+daily:
+  fragments: 5
+  # Extra fragments for each day in a row.
+  bonus-per-streak-day: 2
+  max-fragments: 25
+  # A free crate every N days in a row.
+  crate-every-days: 7
+  streak-crate: nebula_cache
+
+bounty:
+  minimum: 10
+
+auction:
+  # Most items one player can have listed at once.
+  max-listings: 5
+  # Hours before an unsold item is returned to its seller.
+  duration-hours: 48
+  # Percent of each sale that disappears (keeps Star Fragments valuable). 0 = no tax.
+  tax-percent: 5
+  max-price: 100000
+
+villagers:
+  enabled: true
+  # Star Fragments to recruit a villager with /recruit.
+  price: 32
+  # Different price for specific jobs:
+  prices:
+    librarian: 64
+    cleric: 48
+
 travel:
   cooldown-seconds: 30
   # Create all planet worlds when the server starts (slower startup, faster first travel).
