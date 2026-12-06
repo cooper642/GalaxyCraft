@@ -123,6 +123,8 @@ public class CrateManager {
             CustomItemDef d = plugin.items().get(r.itemId());
             if (d == null) continue;
             if (d.unique() && plugin.uniques().isMinted(d.id())) continue;
+            CustomItemDef cur = plugin.items().currency();
+            if (cur != null && cur.id().equals(d.id()) && plugin.items().fragmentsOnlyFromQuests()) continue;
             list.add(r);
         }
         return list;

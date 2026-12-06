@@ -61,13 +61,22 @@ public class DailyRewards implements Listener {
         }
         plugin.stats().streak(p, streak);
 
-        int base = plugin.getConfig().getInt("daily.fragments", 5);
-        int perDay = plugin.getConfig().getInt("daily.bonus-per-streak-day", 2);
-        int cap = plugin.getConfig().getInt("daily.max-fragments", 25);
-        int frags = Math.min(cap, base + perDay * (streak - 1));
-        plugin.items().giveCurrency(p, frags);
         CustomItemDef cur = plugin.items().currency();
         String curName = cur == null ? "Star Fragments" : cur.name() + "s";
+        String main;
+        if (plugin.items().fragmentsOnlyFromQuests()) {
+            // Fragments only come from quests, so the daily reward is a crate instead.
+            CrateManager.CrateDef daily = plugin.crates().get(plugin.getConfig().getString("daily.crate", "starter_pod"));
+            if (daily != null) Gui.give(p, plugin.crates().createCrateItem(daily, 1));
+            main = daily == null ? "&7nothing" : daily.name();
+        } else {
+            int base = plugin.getConfig().getInt("daily.fragments", 5);
+            int perDay = plugin.getConfig().getInt("daily.bonus-per-streak-day", 2);
+            int cap = plugin.getConfig().getInt("daily.max-fragments", 25);
+            int frags = Math.min(cap, base + perDay * (streak - 1));
+            plugin.items().giveCurrency(p, frags);
+            main = "&b+" + frags + " " + curName;
+        }
 
         String extra = "";
         int every = plugin.getConfig().getInt("daily.crate-every-days", 7);
@@ -78,7 +87,7 @@ public class DailyRewards implements Listener {
                 extra = " &7+ " + crate.name();
             }
         }
-        Text.msg(p, "&a&lDaily reward! &b+" + frags + " " + curName + extra);
+        Text.msg(p, "&a&lDaily reward! " + main + extra);
         Text.msg(p, "&7Streak: &e" + streak + " day" + (streak == 1 ? "" : "s")
                 + (every > 0 ? " &8(crate every " + every + " days in a row)" : ""));
         p.playSound(p.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.5f);

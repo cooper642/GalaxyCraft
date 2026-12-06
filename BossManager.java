@@ -218,6 +218,36 @@ public class BossManager implements Listener {
         return spawn(def, l) != null;
     }
 
+    public boolean hasBossFor(String planetId) {
+        for (BossDef d : defs.values()) if (d.planet().equalsIgnoreCase(planetId)) return true;
+        return false;
+    }
+
+    /** Spawns this planet's boss near a random player there right now (used by the Boss Rush event). */
+    public boolean spawnForPlanet(String planetId) {
+        Planet planet = plugin.planets().get(planetId);
+        if (planet == null) return false;
+        World w = Bukkit.getWorld(planet.worldName());
+        if (w == null) return false;
+        List<Player> players = new ArrayList<>();
+        for (Player p : w.getPlayers()) {
+            if (p.getGameMode() == GameMode.SURVIVAL || p.getGameMode() == GameMode.ADVENTURE) players.add(p);
+        }
+        if (players.isEmpty()) return false;
+        for (BossDef def : defs.values()) {
+            if (!def.planet().equalsIgnoreCase(planetId) || aliveFor(def)) continue;
+            Player target = players.get(ThreadLocalRandom.current().nextInt(players.size()));
+            for (int attempt = 0; attempt < 5; attempt++) {
+                Location l = plugin.planets().landingNear(w, target.getLocation().getBlockX(), target.getLocation().getBlockZ(), 10, 22);
+                if (l != null && spawn(def, l) != null) {
+                    nextSpawn.put(def.id(), System.currentTimeMillis() + def.intervalMinutes() * 60_000L);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     public int killAll() {
         int n = 0;
         for (Active a : new ArrayList<>(active.values())) {
@@ -439,7 +469,7 @@ public class BossManager implements Listener {
 
         // Star Fragments
         CustomItemDef cur = plugin.items().currency();
-        int frags = def.fragments();
+        int frags = plugin.items().fragmentsOnlyFromQuests() ? 0 : def.fragments();
         while (cur != null && frags > 0) {
             int n = Math.min(cur.material().getMaxStackSize(), frags);
             e.getDrops().add(plugin.items().create(cur, n));

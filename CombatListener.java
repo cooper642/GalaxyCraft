@@ -50,11 +50,13 @@ public class CombatListener implements Listener {
         else if (damager instanceof Projectile proj && proj.getShooter() instanceof Player p) attacker = p;
 
         if (attacker != null && e.getEntity() instanceof LivingEntity target && !target.equals(attacker)) {
-            CustomItemDef weapon = plugin.items().getDef(attacker.getInventory().getItemInMainHand());
+            ItemStack held = attacker.getInventory().getItemInMainHand();
+            CustomItemDef weapon = plugin.items().getDef(held);
             if (weapon != null && matchesAttackType(weapon.material(), projectile)) {
-                damage += weapon.damage();
+                int lvl = plugin.items().level(held);
+                damage += weapon.damage() + (weapon.damage() > 0 ? lvl : 0);
                 for (CustomItemDef.AbilityRoll roll : weapon.abilities()) {
-                    if (ThreadLocalRandom.current().nextDouble() < roll.chance()) {
+                    if (ThreadLocalRandom.current().nextDouble() < roll.chance() + 0.02 * lvl) {
                         damage = roll.ability().apply(attacker, target, damage);
                     }
                 }
@@ -65,8 +67,9 @@ public class CombatListener implements Listener {
             double defense = 0;
             for (ItemStack armor : victim.getInventory().getArmorContents()) {
                 CustomItemDef d = plugin.items().getDef(armor);
-                if (d != null) defense += d.defense();
+                if (d != null) defense += d.defense() + (d.defense() > 0 ? 0.5 * plugin.items().level(armor) : 0);
             }
+            defense += plugin.upgrades().level(victim, "shields");
             if (defense > 0) {
                 double per = plugin.getConfig().getDouble("combat.defense-percent-per-point", 3.0);
                 double max = plugin.getConfig().getDouble("combat.max-defense-percent", 60.0);

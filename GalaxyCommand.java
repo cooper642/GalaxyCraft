@@ -78,6 +78,21 @@ public class GalaxyCommand implements TabExecutor {
                     sender.sendMessage(Text.c("  &7Bosses: " + String.join(", ", plugin.bosses().ids())));
                 }
             }
+            case "event" -> {
+                if (args.length >= 2 && args[1].equalsIgnoreCase("stop")) {
+                    plugin.events().end(true);
+                    Text.msg(sender, "Event stopped.");
+                } else if (args.length >= 3 && args[1].equalsIgnoreCase("start")) {
+                    try {
+                        dev.galaxycraft.events.PlanetEvents.Type t = dev.galaxycraft.events.PlanetEvents.Type.valueOf(args[2].toUpperCase());
+                        Text.msg(sender, plugin.events().start(t, args.length > 3 ? args[3] : null));
+                    } catch (IllegalArgumentException ex) {
+                        Text.msg(sender, "&cTypes: meteor_shower, double_quests, boss_rush, gravity_storm");
+                    }
+                } else {
+                    Text.msg(sender, "&cUsage: /galaxy event start <type> [planet]  |  /galaxy event stop");
+                }
+            }
             case "station" -> {
                 if (args.length >= 2 && args[1].equalsIgnoreCase("rebuild")) {
                     plugin.station().build();
@@ -149,7 +164,10 @@ public class GalaxyCommand implements TabExecutor {
         s.sendMessage(Text.c("  &e/daily &7- claim your daily reward"));
         s.sendMessage(Text.c("  &e/bounty [player amount] &7- see or place bounties"));
         s.sendMessage(Text.c("  &e/top &7- leaderboards"));
-        s.sendMessage(Text.c("  &e/quests &7- your daily quests"));
+        s.sendMessage(Text.c("  &e/quests &7- your daily and weekly quests"));
+        s.sendMessage(Text.c("  &e/upgrades &7- permanent ship upgrades"));
+        s.sendMessage(Text.c("  &e/enhance &7- upgrade the weapon or armor you're holding"));
+        s.sendMessage(Text.c("  &e/rank &7- your rank and the next promotion"));
         s.sendMessage(Text.c("  &7Mounts: right-click a mount item to ride it"));
         if (s.hasPermission("galaxycraft.admin")) {
             s.sendMessage(Text.c("  &c/galaxy give <player> <item> [amount]"));
@@ -158,6 +176,7 @@ public class GalaxyCommand implements TabExecutor {
             s.sendMessage(Text.c("  &c/galaxy unique reset <item>"));
             s.sendMessage(Text.c("  &c/galaxy boss spawn <boss|planet> | killall"));
             s.sendMessage(Text.c("  &c/galaxy station rebuild"));
+            s.sendMessage(Text.c("  &c/galaxy event start <type> [planet] | stop"));
             s.sendMessage(Text.c("  &c/galaxy reload"));
         }
     }
@@ -175,7 +194,11 @@ public class GalaxyCommand implements TabExecutor {
         List<String> out = new ArrayList<>();
         if (!sender.hasPermission("galaxycraft.admin")) return out;
         if (args.length == 1) {
-            out.addAll(List.of("help", "give", "crate", "items", "crates", "uniques", "unique", "boss", "station", "reload"));
+            out.addAll(List.of("help", "give", "crate", "items", "crates", "uniques", "unique", "boss", "station", "event", "reload"));
+        } else if (args.length == 2 && args[0].equalsIgnoreCase("event")) {
+            out.addAll(List.of("start", "stop"));
+        } else if (args.length == 3 && args[0].equalsIgnoreCase("event")) {
+            out.addAll(List.of("meteor_shower", "double_quests", "boss_rush", "gravity_storm"));
         } else if (args.length == 2 && args[0].equalsIgnoreCase("boss")) {
             out.addAll(List.of("spawn", "killall"));
         } else if (args.length == 3 && args[0].equalsIgnoreCase("boss")) {

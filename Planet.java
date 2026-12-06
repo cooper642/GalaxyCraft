@@ -21,5 +21,6 @@ public record Planet(
         String mobCrate,
         double mobCrateChance,
         int fragmentsMin,
-        int fragmentsMax
+        int fragmentsMax,
+        String biome
 ) {}

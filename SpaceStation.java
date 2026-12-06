@@ -109,6 +109,8 @@ public class SpaceStation implements Listener {
                 String[] p = line.split("=");
                 if (p.length == 2) pads.put(p[0], p[1]);
             }
+            // New planets were added (or some removed): rebuild so every planet has a launch pad.
+            if (pads.size() != plugin.planets().all().size()) build();
         }
     }
 

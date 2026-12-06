@@ -107,6 +107,7 @@ public class Stats implements Listener {
     public void addBossKill(Player p) { get(p).bossKills++; dirty = true; }
     public void addBounty(Player p) { get(p).bounties++; dirty = true; }
     public void addQuest(Player p) { get(p).quests++; dirty = true; }
+    public int quests(Player p) { return get(p).quests; }
 
     public void streak(Player p, int streak) {
         Entry e = get(p);

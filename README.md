@@ -17,7 +17,7 @@ cd GalaxyCraft
 mvn package
 ```
 
-The plugin appears at `target/GalaxyCraft-0.4.0.jar`.
+The plugin appears at `target/GalaxyCraft-0.5.0.jar`.
 
 **No Java/Maven on your computer?** Push this folder to a GitHub repository. The included workflow
 (`.github/workflows/build.yml`) builds it automatically. Open the **Actions** tab, click the latest run,
@@ -27,9 +27,12 @@ IntelliJ IDEA (free Community edition) also works: *Open* the folder, then run *
 
 ## 2. Install
 
-1. Put `GalaxyCraft-0.4.0.jar` in your server's `plugins/` folder.
+1. Put `GalaxyCraft-0.5.0.jar` in your server's `plugins/` folder.
 2. Start the server once. It creates `plugins/GalaxyCraft/` with `config.yml`, `items.yml` and `crates.yml`.
 3. Edit those files however you like, then run `/galaxy reload` (or restart).
+
+When you install a new version, it automatically adds new planets, bosses, items, crates, quests and settings into
+your existing files, so you never have to copy `.yml` files by hand. Your own changes are kept.
 
 ---
 
@@ -44,6 +47,9 @@ Opens a **Star Map** menu. Click a planet to warp there (you land at a random sp
 | Lunara | Low-gravity moon | Jump Boost + Slow Falling, **no air** |
 | Ember-9 | Nether-like | Mobs drop Nebula Caches |
 | The Void Expanse | End-like | **No air**, rare **Relic Vault** drops |
+| Aquaria | Coral-reef water world | Everyone breathes underwater; boss: **Abyssal Leviathan** |
+| Crystallis | Ice-spike crystal world | **No air**; boss: **Frost Sovereign** |
+| Verdantia | Jungle world | Boss: **Jungle Behemoth** (can drop Supernova Cores) |
 
 - **First visit** to a planet gives a discovery crate.
 - Mobs you kill on planets drop **Star Fragments** (the currency) and sometimes crates.
@@ -118,10 +124,47 @@ Pay Star Fragments to put a bounty on someone. Whoever defeats them collects all
 ### Leaderboards: `/top`
 Top explorers, richest players, mythic hoarders, boss slayers, bounty hunters and best daily streaks.
 
+### Star Fragment economy
+By default **Star Fragments only come from quests** (`economy.fragments-only-from-quests: true` in config.yml).
+Mobs, bosses and crates don't drop them, and `/daily` gives a Supply Pod instead. Players can still trade them,
+sell for them on `/ah`, and collect bounties. Set the option to `false` to turn the other sources back on.
+
 ### Quests: `/quests`
 Every day each player gets 3 random quests from `quests.yml`: kill mobs on a planet, beat a boss, mine diamonds,
 open crates, trade, win PvP fights and more. Each quest pays Star Fragments (some give crates too), and finishing all
 three gives a bonus Nebula Cache. New quests every day at midnight (server time).
+
+### Weekly quests
+Alongside the 3 daily quests, every Monday each player gets 3 **weekly quests** from `weekly-quests.yml`: bigger goals
+like "help defeat 5 bosses" or "complete 12 daily quests", with big fragment rewards. Finishing all three gives
+150 fragments and an Ancient Relic Vault. They show in the bottom row of `/quests`.
+
+### Ship upgrades: `/upgrades`
+Permanent upgrades bought with Star Fragments:
+- **Warp Drive** (3 levels): warp cooldown -25% / -50% / -75%
+- **Deflector Shields** (3 levels): +1 / +2 / +3 defense at all times
+- **Oxygen Recycler** (2 levels): half damage without air, then no helmet needed at all
+- **Cargo Hold** (3 levels): +2 / +4 / +6 Auction House listings
+- **Quest Computer** (1 level): +1 daily quest every day
+
+### Item upgrading: `/enhance`
+Hold a custom weapon or armor piece and type `/enhance` to see the cost, then `/enhance confirm`. Each level (up to +5)
+gives weapons +1 damage and +2% ability chance, and armor +0.5 defense. Normal items cost a second copy of the same
+item plus 15 fragments per level. One-of-a-kind items cost 100 fragments per level instead (there's no second copy).
+
+### Planet events
+Every 40 minutes something happens:
+- **Meteor Shower:** glowing crates crash down near players on a planet for 4 minutes
+- **Double Quests:** all quest progress counts twice for 30 minutes
+- **Boss Rush:** a planet boss appears right away
+- **Gravity Storm:** super jumps and floaty falls on a planet for 4 minutes
+
+Admins can start one with `/galaxy event start <type>`.
+
+### Ranks: `/rank`
+Complete quests to get promoted: **Cadet → Ensign (10) → Lieutenant (30) → Commander (60) → Captain (100) →
+Commodore (160) → Admiral (250) → Galactic Legend (400)**. Every promotion gives fragments and a crate, and your rank
+shows in chat and the tab list. Ranks are set in `config.yml` under `ranks:`.
 
 ### Mounts
 Mount items come from crates. Right-click one to summon your mount and ride it; get off (or right-click again)
@@ -154,7 +197,11 @@ config.yml. After a PvP hit you can't warp away for 10 seconds, so nobody can es
 | `/daily` | everyone | Daily reward |
 | `/bounty`, `/bounty <player> <amount>` | everyone | Wanted list / place a bounty |
 | `/top` | everyone | Leaderboards |
-| `/quests` | everyone | Today's quests |
+| `/quests` | everyone | Daily and weekly quests |
+| `/upgrades` | everyone | Ship upgrades |
+| `/enhance`, `/enhance confirm` | everyone | Upgrade held weapon/armor |
+| `/rank` | everyone | Your rank and the ladder |
+| `/galaxy event start <type> [planet]` / `stop` | op | Start or stop an event |
 | `/galaxy boss spawn <boss>` / `killall` | op | Test or clear bosses |
 | `/galaxy station rebuild` | op | Rebuild the station's launch pads |
 | `/galaxy give <player> <item> [amount]` | op | Give a custom item |

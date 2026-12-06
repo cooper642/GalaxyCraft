@@ -15,6 +15,10 @@ import dev.galaxycraft.items.UniqueRegistry;
 import dev.galaxycraft.mounts.MountManager;
 import dev.galaxycraft.mythics.MythicsMenu;
 import dev.galaxycraft.quests.QuestManager;
+import dev.galaxycraft.events.PlanetEvents;
+import dev.galaxycraft.items.Enhancer;
+import dev.galaxycraft.ranks.Ranks;
+import dev.galaxycraft.upgrades.ShipUpgrades;
 import dev.galaxycraft.planets.PlanetListener;
 import dev.galaxycraft.planets.PlanetManager;
 import dev.galaxycraft.rewards.DailyRewards;
@@ -29,7 +33,12 @@ import org.bukkit.command.TabExecutor;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import org.bukkit.configuration.file.YamlConfiguration;
+
 import java.io.File;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 
 public final class GalaxyCraft extends JavaPlugin {
 
@@ -38,6 +47,7 @@ public final class GalaxyCraft extends JavaPlugin {
     private NamespacedKey keyItemId;
     private NamespacedKey keySerial;
     private NamespacedKey keyCrateId;
+    private NamespacedKey keyLevel;
 
     private UniqueRegistry uniques;
     private ItemRegistry items;
@@ -54,6 +64,11 @@ public final class GalaxyCraft extends JavaPlugin {
     private Bounties bounties;
     private MountManager mounts;
     private QuestManager quests;
+    private ShipUpgrades upgrades;
+    private Enhancer enhancer;
+    private PlanetEvents events;
+    private Ranks ranks;
+    private SafeZoneListener safeZones;
 
     @Override
     public void onEnable() {
@@ -61,13 +76,15 @@ public final class GalaxyCraft extends JavaPlugin {
         keyItemId = new NamespacedKey(this, "item_id");
         keySerial = new NamespacedKey(this, "unique_serial");
         keyCrateId = new NamespacedKey(this, "crate_id");
+        keyLevel = new NamespacedKey(this, "item_level");
 
-        saveDefaultConfig();
-        saveIfMissing("items.yml");
-        saveIfMissing("crates.yml");
-        saveIfMissing("bosses.yml");
-        saveIfMissing("mounts.yml");
-        saveIfMissing("quests.yml");
+        // Create missing files, and add anything new from this version into existing ones
+        // (new planets, bosses, items, crates, quests, settings) without touching your changes.
+        for (String f : new String[]{"config.yml", "items.yml", "crates.yml", "bosses.yml", "mounts.yml",
+                "quests.yml", "weekly-quests.yml"}) {
+            mergeDefaults(f);
+        }
+        reloadConfig();
 
         uniques = new UniqueRegistry(this);
         items = new ItemRegistry(this);
@@ -84,6 +101,11 @@ public final class GalaxyCraft extends JavaPlugin {
         station = new SpaceStation(this);
         mounts = new MountManager(this);
         quests = new QuestManager(this);
+        upgrades = new ShipUpgrades(this);
+        enhancer = new Enhancer(this);
+        events = new PlanetEvents(this);
+        ranks = new Ranks(this);
+        safeZones = new SafeZoneListener(this);
         loadContent();
         station.load();
 
@@ -95,7 +117,7 @@ public final class GalaxyCraft extends JavaPlugin {
         pm.registerEvents(mythics, this);
         pm.registerEvents(auctions, this);
         pm.registerEvents(recruiter, this);
-        pm.registerEvents(new SafeZoneListener(this), this);
+        pm.registerEvents(safeZones, this);
         pm.registerEvents(bosses, this);
         pm.registerEvents(station, this);
         pm.registerEvents(stats, this);
@@ -103,6 +125,8 @@ public final class GalaxyCraft extends JavaPlugin {
         pm.registerEvents(bounties, this);
         pm.registerEvents(mounts, this);
         pm.registerEvents(quests, this);
+        pm.registerEvents(upgrades, this);
+        pm.registerEvents(ranks, this);
 
         register("galaxy", new GalaxyCommand(this));
         PlayerCommands playerCommands = new PlayerCommands(this);
@@ -118,6 +142,9 @@ public final class GalaxyCraft extends JavaPlugin {
         register("bounty", extra);
         register("top", extra);
         register("quests", extra);
+        register("upgrades", extra);
+        register("enhance", extra);
+        register("rank", extra);
 
         // Gear effects, planet gravity and oxygen - once per second.
         getServer().getScheduler().runTaskTimer(this, planets::tick, 20L, 20L);
@@ -128,6 +155,7 @@ public final class GalaxyCraft extends JavaPlugin {
         getServer().getScheduler().runTaskTimer(this, stats::scan, 200L, 600L);
         getServer().getScheduler().runTaskTimer(this, mounts::tick, 20L, 20L);
         getServer().getScheduler().runTaskTimer(this, quests::save, 600L, 600L);
+        getServer().getScheduler().runTaskTimer(this, events::tick, 100L, 20L);
 
         getLogger().info("GalaxyCraft enabled - the galaxy awaits!");
     }
@@ -141,6 +169,7 @@ public final class GalaxyCraft extends JavaPlugin {
         if (stats != null) stats.save();
         if (mounts != null) mounts.removeAll();
         if (quests != null) quests.save();
+        if (events != null) events.end(false);
         if (uniques != null) uniques.save();
     }
 
@@ -151,6 +180,7 @@ public final class GalaxyCraft extends JavaPlugin {
         bosses.load();
         mounts.load();
         quests.load();
+        ranks.load();
     }
 
     public void reloadAll() {
@@ -160,6 +190,32 @@ public final class GalaxyCraft extends JavaPlugin {
 
     private void saveIfMissing(String name) {
         if (!new File(getDataFolder(), name).exists()) saveResource(name, false);
+    }
+
+    /** Creates the file if missing; otherwise adds any settings from this version that the file doesn't have yet. */
+    private void mergeDefaults(String name) {
+        File f = new File(getDataFolder(), name);
+        if (!f.exists()) {
+            saveResource(name, false);
+            return;
+        }
+        try (InputStream in = getResource(name)) {
+            if (in == null) return;
+            YamlConfiguration defaults = YamlConfiguration.loadConfiguration(new InputStreamReader(in, StandardCharsets.UTF_8));
+            YamlConfiguration current = YamlConfiguration.loadConfiguration(f);
+            boolean changed = false;
+            for (String key : defaults.getKeys(true)) {
+                if (defaults.isConfigurationSection(key) || current.contains(key, true)) continue;
+                current.set(key, defaults.get(key));
+                changed = true;
+            }
+            if (changed) {
+                current.save(f);
+                getLogger().info("Added new settings to " + name);
+            }
+        } catch (Exception ex) {
+            getLogger().warning("Could not update " + name + ": " + ex.getMessage());
+        }
     }
 
     private void register(String name, TabExecutor exec) {
@@ -177,6 +233,7 @@ public final class GalaxyCraft extends JavaPlugin {
     public NamespacedKey keyItemId() { return keyItemId; }
     public NamespacedKey keySerial() { return keySerial; }
     public NamespacedKey keyCrateId() { return keyCrateId; }
+    public NamespacedKey keyLevel() { return keyLevel; }
 
     public UniqueRegistry uniques() { return uniques; }
     public ItemRegistry items() { return items; }
@@ -193,4 +250,9 @@ public final class GalaxyCraft extends JavaPlugin {
     public Bounties bounties() { return bounties; }
     public MountManager mounts() { return mounts; }
     public QuestManager quests() { return quests; }
+    public ShipUpgrades upgrades() { return upgrades; }
+    public Enhancer enhancer() { return enhancer; }
+    public PlanetEvents events() { return events; }
+    public Ranks ranks() { return ranks; }
+    public SafeZoneListener safeZones() { return safeZones; }
 }

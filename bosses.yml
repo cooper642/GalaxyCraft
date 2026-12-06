@@ -67,3 +67,56 @@ bosses:
       fragments: 100
       crates: ["relic_vault:0.6", "nebula_cache:1.0"]
       relic-chance: 0.15
+
+  abyssal_leviathan:
+    planet: aquaria
+    name: "&9&lAbyssal Leviathan"
+    entity: drowned
+    health: 700
+    damage: 14
+    scale: 3.0
+    speed: 0.3
+    weapon: TRIDENT
+    bar-color: BLUE
+    abilities: [VOID_PULL, LIGHTNING, MINIONS]
+    minion: drowned
+    spawn-every-minutes: 20
+    drops:
+      fragments: 70
+      crates: ["asteroid_cache:1.0", "comet_strongbox:0.6"]
+      relic-chance: 0.10
+
+  frost_sovereign:
+    planet: crystallis
+    name: "&b&lFrost Sovereign"
+    entity: stray
+    health: 800
+    damage: 15
+    scale: 2.8
+    speed: 0.3
+    weapon: BOW
+    bar-color: WHITE
+    abilities: [SHOCKWAVE, LIGHTNING, MINIONS]
+    minion: stray
+    spawn-every-minutes: 20
+    drops:
+      fragments: 80
+      crates: ["comet_strongbox:1.0", "relic_vault:0.3"]
+      relic-chance: 0.12
+
+  jungle_behemoth:
+    planet: verdantia
+    name: "&2&lJungle Behemoth"
+    entity: ravager
+    health: 1000
+    damage: 18
+    scale: 1.8
+    speed: 0.32
+    bar-color: GREEN
+    abilities: [LEAP, SHOCKWAVE, MINIONS]
+    minion: cave_spider
+    spawn-every-minutes: 25
+    drops:
+      fragments: 90
+      crates: ["comet_strongbox:1.0", "supernova_core:0.15"]
+      relic-chance: 0.15

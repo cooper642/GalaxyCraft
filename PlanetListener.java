@@ -30,7 +30,7 @@ public class PlanetListener implements Listener {
         if (planet == null) return;
         ThreadLocalRandom r = ThreadLocalRandom.current();
 
-        if (planet.fragmentsMax() > 0) {
+        if (planet.fragmentsMax() > 0 && !plugin.items().fragmentsOnlyFromQuests()) {
             CustomItemDef currency = plugin.items().get(plugin.getConfig().getString("currency-item", "star_fragment"));
             int amount = r.nextInt(planet.fragmentsMin(), planet.fragmentsMax() + 1);
             if (currency != null && amount > 0) e.getDrops().add(plugin.items().create(currency, amount));

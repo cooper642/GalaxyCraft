@@ -87,7 +87,7 @@ public class PlanetManager {
                     s.getString("discovery-crate", ""),
                     s.getString("mob-crate", ""),
                     s.getDouble("mob-crate-chance", 0),
-                    frag[0], frag[1]);
+                    frag[0], frag[1], s.getString("biome"));
             planets.put(p.id(), p);
             byWorld.put(p.worldName(), p);
         }
@@ -157,6 +157,15 @@ public class PlanetManager {
         if (w != null) return w;
         plugin.getLogger().info("Generating planet " + p.id() + " (" + p.worldName() + ")... this can take a moment.");
         WorldCreator wc = new WorldCreator(p.worldName()).environment(p.environment());
+        if (p.biome() != null && !p.biome().isBlank()) {
+            org.bukkit.block.Biome b = null;
+            try {
+                b = org.bukkit.Registry.BIOME.get(org.bukkit.NamespacedKey.minecraft(p.biome().trim().toLowerCase()));
+            } catch (Exception ignored) {
+            }
+            if (b != null) wc.biomeProvider(new SingleBiome(b));
+            else plugin.getLogger().warning("Planet " + p.id() + ": unknown biome " + p.biome());
+        }
         if (p.seed() != 0) wc.seed(p.seed());
         return wc.createWorld();
     }
@@ -164,7 +173,7 @@ public class PlanetManager {
     public void travel(Player player, Planet planet) {
         if (dev.galaxycraft.combat.SafeZoneListener.blockIfInCombat(plugin, player)) return;
         long now = System.currentTimeMillis();
-        long cd = plugin.getConfig().getLong("travel.cooldown-seconds", 30) * 1000L;
+        long cd = (long) (plugin.getConfig().getLong("travel.cooldown-seconds", 30) * 1000L * plugin.upgrades().warpMultiplier(player));
         Long last = cooldowns.get(player.getUniqueId());
         if (last != null && now - last < cd && !player.hasPermission("galaxycraft.travel.bypasscooldown")) {
             Text.msg(player, "&cYour warp drive is recharging. &7(" + ((cd - (now - last)) / 1000 + 1) + "s)");
@@ -283,7 +292,7 @@ public class PlanetManager {
             for (CustomItemDef.PassiveEffect e : planet.effects()) {
                 lore.add("&d✧ " + Text.pretty(e.type().getKey().getKey()) + " " + Text.roman(e.amplifier() + 1));
             }
-            if (planet.fragmentsMax() > 0) lore.add("&bMobs drop Star Fragments");
+            if (planet.fragmentsMax() > 0 && !plugin.items().fragmentsOnlyFromQuests()) lore.add("&bMobs drop Star Fragments");
             CrateManager.CrateDef mc = plugin.crates().get(planet.mobCrate());
             if (mc != null && planet.mobCrateChance() > 0) lore.add("&7Mobs may drop " + mc.name());
             lore.add("");
@@ -337,10 +346,12 @@ public class PlanetManager {
 
             if (!planet.breathable() && (p.getGameMode() == GameMode.SURVIVAL || p.getGameMode() == GameMode.ADVENTURE)) {
                 if (hasOxygen(p)) continue;
+                int recycler = plugin.upgrades().level(p, "oxygen_recycler");
+                if (recycler >= 2) continue;
                 p.spigot().sendMessage(ChatMessageType.ACTION_BAR,
                         TextComponent.fromLegacyText(Text.c("&c&l⚠ NO OXYGEN ⚠ &7Equip a sealed helmet!")));
                 if (tickCounter % oxygenInterval == 0) {
-                    p.damage(oxygenDamage);
+                    p.damage(recycler >= 1 ? oxygenDamage / 2 : oxygenDamage);
                     p.playSound(p.getLocation(), Sound.ENTITY_PLAYER_HURT_DROWN, 0.8f, 1f);
                 }
             }
@@ -364,5 +375,24 @@ public class PlanetManager {
             if (ad != null && ad.oxygen()) return true;
         }
         return false;
+    }
+
+    /** Makes a whole planet one biome (all ocean, all ice spikes, all jungle...). */
+    static class SingleBiome extends org.bukkit.generator.BiomeProvider {
+        private final org.bukkit.block.Biome biome;
+
+        SingleBiome(org.bukkit.block.Biome biome) {
+            this.biome = biome;
+        }
+
+        @Override
+        public org.bukkit.block.Biome getBiome(org.bukkit.generator.WorldInfo info, int x, int y, int z) {
+            return biome;
+        }
+
+        @Override
+        public List<org.bukkit.block.Biome> getBiomes(org.bukkit.generator.WorldInfo info) {
+            return List.of(biome);
+        }
     }
 }

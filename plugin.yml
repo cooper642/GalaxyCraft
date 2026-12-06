@@ -56,6 +56,19 @@ commands:
     description: Your daily quests
     aliases: [quest, q]
     permission: galaxycraft.quests
+  upgrades:
+    description: Permanent ship upgrades
+    aliases: [ship]
+    permission: galaxycraft.upgrades
+  enhance:
+    description: Upgrade the weapon or armor you're holding
+    aliases: [enhanceitem, upgradeitem]
+    usage: /enhance | /enhance confirm
+    permission: galaxycraft.enhance
+  rank:
+    description: Your rank and the next promotion
+    aliases: [ranks]
+    permission: galaxycraft.rank
 
 permissions:
   galaxycraft.admin:
@@ -84,4 +97,10 @@ permissions:
   galaxycraft.top:
     default: true
   galaxycraft.quests:
+    default: true
+  galaxycraft.upgrades:
+    default: true
+  galaxycraft.enhance:
+    default: true
+  galaxycraft.rank:
     default: true

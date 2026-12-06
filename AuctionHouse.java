@@ -55,7 +55,9 @@ public class AuctionHouse implements Listener {
 
     // ------------------------------------------------------------------ settings
 
-    private int maxListings() { return plugin.getConfig().getInt("auction.max-listings", 5); }
+    private int maxListings(Player p) {
+        return plugin.getConfig().getInt("auction.max-listings", 5) + 2 * plugin.upgrades().level(p, "cargo_hold");
+    }
     private long durationMs() { return plugin.getConfig().getLong("auction.duration-hours", 48) * 3_600_000L; }
     private double taxPercent() { return plugin.getConfig().getDouble("auction.tax-percent", 5.0); }
     private int maxPrice() { return plugin.getConfig().getInt("auction.max-price", 100000); }
@@ -145,8 +147,8 @@ public class AuctionHouse implements Listener {
             return;
         }
         int mine = listingsOf(p.getUniqueId()).size();
-        if (mine >= maxListings()) {
-            Text.msg(p, "&cYou already have " + mine + " items listed (max " + maxListings() + "). Cancel one in /ah first.");
+        if (mine >= maxListings(p)) {
+            Text.msg(p, "&cYou already have " + mine + " items listed (max " + maxListings(p) + "). Cancel one in /ah first.");
             return;
         }
         ItemStack item = hand.clone();
@@ -300,7 +302,7 @@ public class AuctionHouse implements Listener {
         if (page < pages - 1) inv.setItem(53, Gui.item(Material.ARROW, "&eNext page ▶"));
         inv.setItem(47, mineOnly
                 ? Gui.item(Material.CHEST, "&aAll listings", "&7Browse everything for sale")
-                : Gui.item(Material.NAME_TAG, "&aMy listings (" + listingsOf(p.getUniqueId()).size() + "/" + maxListings() + ")",
+                : Gui.item(Material.NAME_TAG, "&aMy listings (" + listingsOf(p.getUniqueId()).size() + "/" + maxListings(p) + ")",
                 "&7See or take back your items"));
 
         CustomItemDef cur = plugin.items().currency();

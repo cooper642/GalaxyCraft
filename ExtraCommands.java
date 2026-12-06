@@ -32,6 +32,9 @@ public class ExtraCommands implements TabExecutor {
             case "daily" -> plugin.daily().claim(p);
             case "top" -> plugin.stats().open(p);
             case "quests" -> plugin.quests().open(p);
+            case "upgrades" -> plugin.upgrades().open(p);
+            case "rank" -> plugin.ranks().show(p);
+            case "enhance" -> plugin.enhancer().handle(p, args.length > 0 && args[0].equalsIgnoreCase("confirm"));
             case "bounty" -> {
                 if (args.length >= 2) plugin.bounties().place(p, args[0], args[1]);
                 else {
@@ -64,6 +67,9 @@ public class ExtraCommands implements TabExecutor {
             for (Player p : org.bukkit.Bukkit.getOnlinePlayers()) {
                 if (!p.equals(sender) && p.getName().toLowerCase().startsWith(args[0].toLowerCase())) out.add(p.getName());
             }
+        }
+        if (cmd.getName().equalsIgnoreCase("enhance") && args.length == 1 && "confirm".startsWith(args[0].toLowerCase())) {
+            out.add("confirm");
         }
         if (cmd.getName().equalsIgnoreCase("ah") && args.length == 1) {
             for (String s : List.of("sell", "mine", "collect")) if (s.startsWith(args[0].toLowerCase())) out.add(s);

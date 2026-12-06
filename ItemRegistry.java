@@ -253,6 +253,18 @@ public class ItemRegistry {
         return get(plugin.getConfig().getString("currency-item", "star_fragment"));
     }
 
+    /** Upgrade level from /enhance (0 = not upgraded). */
+    public int level(ItemStack stack) {
+        if (stack == null || !stack.hasItemMeta()) return 0;
+        Integer l = stack.getItemMeta().getPersistentDataContainer().get(plugin.keyLevel(), PersistentDataType.INTEGER);
+        return l == null ? 0 : l;
+    }
+
+    /** When true, Star Fragments can only be earned from quests (no mob, boss, crate or daily drops). */
+    public boolean fragmentsOnlyFromQuests() {
+        return plugin.getConfig().getBoolean("economy.fragments-only-from-quests", true);
+    }
+
     /** Gives currency in full stacks; anything that doesn't fit drops at the player's feet. */
     public void giveCurrency(org.bukkit.entity.Player p, int amount) {
         CustomItemDef c = currency();

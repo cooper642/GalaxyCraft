@@ -2,8 +2,13 @@
 #  GalaxyCraft - main configuration
 # ============================================
 
-# The item id (from items.yml) used as currency for /forge and dropped by planet mobs.
+# The item id (from items.yml) used as currency for /forge, /ah, /recruit and bounties.
 currency-item: star_fragment
+
+economy:
+  # true = Star Fragments can ONLY be earned from quests (/quests).
+  # Mobs, bosses, crates and /daily won't give them. Set to false to turn those back on.
+  fragments-only-from-quests: true
 
 combat:
   # Each point of "defense" on custom armor reduces incoming damage by this many percent.
@@ -46,6 +51,9 @@ station:
   respawn-here: true
 
 daily:
+  # Crate given each day while fragments only come from quests.
+  crate: starter_pod
+  # Fragments given each day when fragments-only-from-quests is false.
   fragments: 5
   # Extra fragments for each day in a row.
   bonus-per-streak-day: 2
@@ -60,6 +68,37 @@ quests:
   # Bonus for finishing all of today's quests.
   bonus-fragments: 20
   bonus-crate: nebula_cache
+  # Weekly quests (from weekly-quests.yml), new every Monday.
+  weekly-per-week: 3
+  weekly-bonus-fragments: 150
+  weekly-bonus-crate: relic_vault
+
+events:
+  enabled: true
+  # A random event (meteor shower, double quests, boss rush, gravity storm) happens this often.
+  every-minutes: 40
+  planet-event-minutes: 4
+  double-quests-minutes: 30
+  # Crates that fall during a meteor shower (crate:weight).
+  meteor-crates: ["starter_pod:70", "asteroid_cache:25", "nebula_cache:5"]
+
+enhance:
+  max-level: 5
+  # Star Fragments per level for normal items (also needs a second copy of the item).
+  cost-per-level: 15
+  # Star Fragments per level for one-of-a-kind items (no second copy needed).
+  mythic-cost-per-level: 100
+
+# Ranks are earned by completing quests. Each promotion gives a reward.
+ranks:
+  - {name: "Cadet", prefix: "&7[Cadet]", quests: 0}
+  - {name: "Ensign", prefix: "&a[Ensign]", quests: 10, fragments: 25, crate: asteroid_cache}
+  - {name: "Lieutenant", prefix: "&2[Lieutenant]", quests: 30, fragments: 50, crate: nebula_cache}
+  - {name: "Commander", prefix: "&b[Commander]", quests: 60, fragments: 75, crate: comet_strongbox}
+  - {name: "Captain", prefix: "&9[Captain]", quests: 100, fragments: 100, crate: comet_strongbox}
+  - {name: "Commodore", prefix: "&5[Commodore]", quests: 160, fragments: 150, crate: relic_vault}
+  - {name: "Admiral", prefix: "&6[Admiral]", quests: 250, fragments: 250, crate: supernova_core}
+  - {name: "Galactic Legend", prefix: "&d&l[Legend]", quests: 400, fragments: 400, crate: supernova_core}
 
 bounty:
   minimum: 10
@@ -172,3 +211,56 @@ planets:
     mob-crate: relic_vault
     mob-crate-chance: 0.005
     fragments: "2-5"
+
+  aquaria:
+    display: "&9Aquaria"
+    icon: HEART_OF_THE_SEA
+    world: planet_aquaria
+    environment: NORMAL
+    biome: warm_ocean
+    radius: 1200
+    breathable: true
+    effects:
+      - "water_breathing:0"
+      - "dolphins_grace:0"
+    description:
+      - "A water world of coral reefs."
+      - "Everyone can breathe underwater here."
+    discovery-crate: asteroid_cache
+    mob-crate: asteroid_cache
+    mob-crate-chance: 0.03
+    fragments: "1-3"
+
+  crystallis:
+    display: "&bCrystallis"
+    icon: AMETHYST_CLUSTER
+    world: planet_crystallis
+    environment: NORMAL
+    biome: ice_spikes
+    radius: 1200
+    breathable: false
+    effects: []
+    description:
+      - "A frozen world of crystal spires."
+      - "&cBring an oxygen-sealed helmet!"
+    discovery-crate: comet_strongbox
+    mob-crate: nebula_cache
+    mob-crate-chance: 0.02
+    fragments: "1-3"
+
+  verdantia:
+    display: "&2Verdantia"
+    icon: MOSS_BLOCK
+    world: planet_verdantia
+    environment: NORMAL
+    biome: jungle
+    radius: 1200
+    breathable: true
+    effects: []
+    description:
+      - "An overgrown jungle world."
+      - "Something huge stomps through the trees."
+    discovery-crate: nebula_cache
+    mob-crate: comet_strongbox
+    mob-crate-chance: 0.01
+    fragments: "1-3"
