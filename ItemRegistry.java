@@ -101,7 +101,8 @@ public class ItemRegistry {
                 s.getBoolean("unique", false),
                 s.getBoolean("oxygen", false),
                 s.getBoolean("glow", false),
-                s.getBoolean("unbreakable", false)
+                s.getBoolean("unbreakable", false),
+                s.getString("mount")
         );
     }
 
@@ -201,6 +202,11 @@ public class ItemRegistry {
         if (!def.description().isEmpty()) {
             lore.add("");
             for (String d : def.description()) lore.add("&7&o" + d);
+        }
+        if (def.mount() != null) {
+            lore.add("");
+            lore.add("&a☘ MOUNT &7- right-click to ride");
+            lore.add("&7Right-click again (or hop off) to send it away.");
         }
         if (def.unique()) {
             lore.add("");

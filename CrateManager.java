@@ -175,6 +175,7 @@ public class CrateManager {
 
         p.openInventory(inv);
         spin(p, gui, pool, 0);
+        plugin.quests().progress(p, "CRATE", c.id(), 1);
         return true;
     }
 

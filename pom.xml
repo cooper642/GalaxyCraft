@@ -6,7 +6,7 @@
 
     <groupId>dev.galaxycraft</groupId>
     <artifactId>GalaxyCraft</artifactId>
-    <version>0.3.0</version>
+    <version>0.4.0</version>
     <packaging>jar</packaging>
     <name>GalaxyCraft</name>
 
@@ -51,6 +51,8 @@
                     <include>items.yml</include>
                     <include>crates.yml</include>
                     <include>bosses.yml</include>
+                    <include>mounts.yml</include>
+                    <include>quests.yml</include>
                 </includes>
             </resource>
         </resources>

@@ -161,6 +161,7 @@ public class TradeSession implements InventoryHolder {
         give(a, fromB);
         for (Player p : List.of(a, b)) {
             Text.msg(p, "&aTrade complete!");
+            dev.galaxycraft.GalaxyCraft.get().quests().progress(p, "TRADE", "any", 1);
             p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_YES, 1f, 1f);
         }
     }

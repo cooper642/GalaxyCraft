@@ -35,6 +35,7 @@ public class Stats implements Listener {
         int bossKills;
         int bounties;
         int bestStreak;
+        int quests;
     }
 
     private final GalaxyCraft plugin;
@@ -60,6 +61,7 @@ public class Stats implements Listener {
                 e.bossKills = root.getInt(key + ".boss-kills");
                 e.bounties = root.getInt(key + ".bounties");
                 e.bestStreak = root.getInt(key + ".best-streak");
+                e.quests = root.getInt(key + ".quests");
                 data.put(UUID.fromString(key), e);
             } catch (IllegalArgumentException ignored) {
             }
@@ -76,6 +78,7 @@ public class Stats implements Listener {
             y.set(p + "boss-kills", e.bossKills);
             y.set(p + "bounties", e.bounties);
             y.set(p + "best-streak", e.bestStreak);
+            y.set(p + "quests", e.quests);
         }
         try {
             y.save(file);
@@ -103,6 +106,7 @@ public class Stats implements Listener {
 
     public void addBossKill(Player p) { get(p).bossKills++; dirty = true; }
     public void addBounty(Player p) { get(p).bounties++; dirty = true; }
+    public void addQuest(Player p) { get(p).quests++; dirty = true; }
 
     public void streak(Player p, int streak) {
         Entry e = get(p);
@@ -154,11 +158,13 @@ public class Stats implements Listener {
         Map<String, Integer> bosses = new HashMap<>();
         Map<String, Integer> hunters = new HashMap<>();
         Map<String, Integer> streaks = new HashMap<>();
+        Map<String, Integer> questers = new HashMap<>();
         for (Entry e : data.values()) {
             rich.put(e.name, e.fragments);
             bosses.put(e.name, e.bossKills);
             hunters.put(e.name, e.bounties);
             streaks.put(e.name, e.bestStreak);
+            questers.put(e.name, e.quests);
         }
 
         Map<String, Integer> mythics = new HashMap<>();
@@ -173,6 +179,7 @@ public class Stats implements Listener {
         inv.setItem(14, board(Material.WITHER_SKELETON_SKULL, "&cBoss Slayers", bosses, "bosses"));
         inv.setItem(15, board(Material.CROSSBOW, "&6Bounty Hunters", hunters, "bounties"));
         inv.setItem(16, board(Material.CLOCK, "&eBest Daily Streaks", streaks, "days"));
+        inv.setItem(22, board(Material.WRITABLE_BOOK, "&aQuest Masters", questers, "quests"));
         p.openInventory(inv);
     }
 

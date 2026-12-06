@@ -52,6 +52,10 @@ commands:
     description: Leaderboards
     aliases: [leaderboard, leaderboards]
     permission: galaxycraft.top
+  quests:
+    description: Your daily quests
+    aliases: [quest, q]
+    permission: galaxycraft.quests
 
 permissions:
   galaxycraft.admin:
@@ -78,4 +82,6 @@ permissions:
   galaxycraft.bounty:
     default: true
   galaxycraft.top:
+    default: true
+  galaxycraft.quests:
     default: true

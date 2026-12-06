@@ -121,6 +121,7 @@ public class PlayerCommands implements TabExecutor {
         }
         p.playSound(p.getLocation(), Sound.BLOCK_ANVIL_USE, 0.8f, 1.2f);
         Text.msg(p, "&aForged a " + c.name() + "&a! Right-click it to open.");
+        plugin.quests().progress(p, "FORGE", c.id(), 1);
     }
 
     // ------------------------------------------------------------------ tab complete

@@ -1,0 +1,61 @@
+# ============================================
+#  GalaxyCraft - mounts
+#
+#  Mount items (in items.yml) point here with  mount: <id>
+#  Right-click the item to summon the mount and hop on. Right-click again, or get off, and it goes away.
+#  Mounts can't be hurt, bred, or have their saddle taken.
+#
+#  entity:  horse, skeleton_horse, zombie_horse, donkey, camel, happy_ghast (flying!)
+#  speed:   ground speed (normal horse is about 0.22)
+#  jump:    jump strength (normal horse is about 0.7, max about 1.2)
+#  flying-speed: only for flying mounts like happy_ghast (normal is about 0.05)
+#  color:   horse colour: WHITE, CREAMY, CHESTNUT, BROWN, BLACK, GRAY, DARK_BROWN
+# ============================================
+mounts:
+  star_steed:
+    name: "&fStar Steed"
+    entity: horse
+    color: WHITE
+    speed: 0.30
+    jump: 0.9
+    health: 30
+
+  dune_crawler:
+    name: "&6Dune Crawler"
+    entity: camel
+    speed: 0.16
+    health: 40
+
+  nebula_stallion:
+    name: "&5Nebula Stallion"
+    entity: horse
+    color: BLACK
+    speed: 0.34
+    jump: 1.0
+    health: 35
+
+  meteor_runner:
+    name: "&2Meteor Runner"
+    entity: zombie_horse
+    speed: 0.33
+    jump: 0.95
+    health: 35
+
+  void_steed:
+    name: "&8&lVoid Steed"
+    entity: skeleton_horse
+    speed: 0.37
+    jump: 1.1
+    health: 40
+
+  star_cruiser:
+    name: "&b&lStar Cruiser"
+    entity: happy_ghast
+    flying-speed: 0.09
+    health: 40
+
+  comet_leviathan:
+    name: "&d&lComet Leviathan"
+    entity: happy_ghast
+    flying-speed: 0.14
+    health: 60

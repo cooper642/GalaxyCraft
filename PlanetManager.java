@@ -177,10 +177,15 @@ public class PlanetManager {
             return;
         }
         Location dest = findLanding(w, planet.radius());
+        if (player.isInsideVehicle()) player.leaveVehicle();
         cooldowns.put(player.getUniqueId(), now);
 
         player.getWorld().spawnParticle(Particle.PORTAL, player.getLocation().add(0, 1, 0), 120, 0.5, 1, 0.5, 1);
-        player.teleport(dest);
+        if (!player.teleport(dest)) {
+            Text.msg(player, "&cWarp failed - try again.");
+            return;
+        }
+        plugin.quests().progress(player, "VISIT", planet.id(), 1);
         player.playSound(dest, Sound.BLOCK_BEACON_ACTIVATE, 1f, 1.4f);
         player.sendTitle(Text.c(planet.display()), Text.c(planet.breathable() ? "&7Atmosphere: breathable"
                 : "&cAtmosphere: NONE — oxygen required"), 10, 60, 20);

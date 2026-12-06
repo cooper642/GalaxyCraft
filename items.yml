@@ -14,17 +14,45 @@
 # ============================================
 items:
 
-  # ---------- Materials ----------
-  star_fragment:
-    name: "Star Fragment"
-    material: PRISMARINE_CRYSTALS
-    rarity: UNCOMMON
-    glow: true
-    description:
-      - "Crystallised starlight."
-      - "Trade it, or use /forge to make crates."
+  # ---------- Common weapons ----------
+  scrap_blade:
+    name: "Scrap Blade"
+    material: STONE_SWORD
+    rarity: COMMON
+    damage: 1
+    description: ["Welded together from ship scrap."]
 
-  # ---------- Weapons ----------
+  hull_breaker:
+    name: "Hull Breaker"
+    material: STONE_AXE
+    rarity: COMMON
+    damage: 1.5
+    description: ["Made for cutting through bulkheads."]
+
+  spark_knife:
+    name: "Spark Knife"
+    material: GOLDEN_SWORD
+    rarity: COMMON
+    damage: 1
+    abilities: ["FIRE:0.05"]
+    description: ["Leaks a few sparks when swung."]
+
+  cadet_bow:
+    name: "Cadet's Bow"
+    material: BOW
+    rarity: COMMON
+    damage: 1
+    description: ["Standard academy training gear."]
+
+  holo_baton:
+    name: "Holo Baton"
+    material: WOODEN_SWORD
+    rarity: COMMON
+    damage: 1
+    abilities: ["BLIND:0.05"]
+    description: ["Flashes bright holograms on impact."]
+
+  # ---------- Uncommon weapons ----------
   plasma_cutter:
     name: "Plasma Cutter"
     material: IRON_SWORD
@@ -33,6 +61,46 @@ items:
     abilities: ["FIRE:0.15"]
     description: ["Standard issue for asteroid miners."]
 
+  static_axe:
+    name: "Static Axe"
+    material: IRON_AXE
+    rarity: UNCOMMON
+    damage: 2
+    abilities: ["LIGHTNING:0.05"]
+    description: ["Builds up charge with every swing."]
+
+  frost_shiv:
+    name: "Frost Shiv"
+    material: IRON_SWORD
+    rarity: UNCOMMON
+    damage: 2
+    abilities: ["FREEZE:0.12"]
+    description: ["Cut from a comet's frozen core."]
+
+  pulse_bow:
+    name: "Pulse Bow"
+    material: BOW
+    rarity: UNCOMMON
+    damage: 2
+    abilities: ["CRIT:0.10"]
+    description: ["Fires in short energy bursts."]
+
+  boarding_axe:
+    name: "Boarding Axe"
+    material: IRON_AXE
+    rarity: UNCOMMON
+    damage: 2
+    abilities: ["CRIT:0.10"]
+    description: ["Favoured by space pirates."]
+
+  rail_crossbow:
+    name: "Rail Crossbow"
+    material: CROSSBOW
+    rarity: UNCOMMON
+    damage: 2
+    description: ["Magnetic rails launch bolts faster."]
+
+  # ---------- Rare weapons ----------
   ion_blade:
     name: "Ion Blade"
     material: DIAMOND_SWORD
@@ -41,6 +109,47 @@ items:
     abilities: ["LIGHTNING:0.10"]
     description: ["Crackles with charged particles."]
 
+  gravity_maul:
+    name: "Gravity Maul"
+    material: IRON_AXE
+    rarity: RARE
+    damage: 3
+    abilities: ["SHOCKWAVE:0.12"]
+    description: ["Hits with the weight of a small moon."]
+
+  eclipse_katana:
+    name: "Eclipse Katana"
+    material: DIAMOND_SWORD
+    rarity: RARE
+    damage: 3
+    abilities: ["BLIND:0.15"]
+    description: ["Its blade swallows the light."]
+
+  comet_spear:
+    name: "Comet Spear"
+    material: TRIDENT
+    rarity: RARE
+    damage: 3
+    abilities: ["FIRE:0.15"]
+    description: ["Burns like a comet when thrown."]
+
+  leech_blade:
+    name: "Leech Blade"
+    material: IRON_SWORD
+    rarity: RARE
+    damage: 3
+    abilities: ["LIFESTEAL:0.15"]
+    description: ["Grown, not forged."]
+
+  starfall_bow:
+    name: "Starfall Bow"
+    material: BOW
+    rarity: RARE
+    damage: 3
+    abilities: ["LIGHTNING:0.10"]
+    description: ["Calls the sky down on its target."]
+
+  # ---------- Epic weapons ----------
   cryo_saber:
     name: "Cryo Saber"
     material: DIAMOND_SWORD
@@ -58,6 +167,40 @@ items:
     enchants: ["power:3"]
     description: ["Fires arrows of condensed light."]
 
+  plasma_halberd:
+    name: "Plasma Halberd"
+    material: DIAMOND_AXE
+    rarity: EPIC
+    damage: 4
+    abilities: ["FIRE:0.25", "SHOCKWAVE:0.05"]
+    description: ["A captured star on a stick."]
+
+  warp_dagger:
+    name: "Warp Dagger"
+    material: DIAMOND_SWORD
+    rarity: EPIC
+    damage: 4
+    abilities: ["VOID_PULL:0.15"]
+    description: ["Folds space between you and your foe."]
+
+  thunderbolt_repeater:
+    name: "Thunderbolt Repeater"
+    material: CROSSBOW
+    rarity: EPIC
+    damage: 4
+    abilities: ["LIGHTNING:0.20"]
+    enchants: ["quick_charge:2"]
+    description: ["Every bolt carries a storm."]
+
+  nova_mace:
+    name: "Nova Mace"
+    material: MACE
+    rarity: EPIC
+    damage: 3
+    abilities: ["SHOCKWAVE:0.20"]
+    description: ["Explodes like a tiny star on impact."]
+
+  # ---------- Legendary weapons ----------
   nebula_reaver:
     name: "Nebula Reaver"
     material: NETHERITE_AXE
@@ -67,6 +210,82 @@ items:
     glow: true
     description: ["Drinks the life of those it cleaves."]
 
+  sunforged_blade:
+    name: "Sunforged Blade"
+    material: NETHERITE_SWORD
+    rarity: LEGENDARY
+    damage: 5
+    abilities: ["FIRE:0.30", "CRIT:0.15"]
+    glow: true
+    description: ["Hammered on the surface of a sun."]
+
+  gravity_well:
+    name: "Gravity Well"
+    material: NETHERITE_AXE
+    rarity: LEGENDARY
+    damage: 6
+    abilities: ["VOID_PULL:0.20", "SHOCKWAVE:0.10"]
+    glow: true
+    description: ["Everything nearby falls toward it."]
+
+  aurora_longbow:
+    name: "Aurora Longbow"
+    material: BOW
+    rarity: LEGENDARY
+    damage: 5
+    abilities: ["FREEZE:0.25", "CRIT:0.15"]
+    enchants: ["power:4"]
+    glow: true
+    description: ["Its arrows shimmer like polar lights."]
+
+  stormcaller_trident:
+    name: "Stormcaller Trident"
+    material: TRIDENT
+    rarity: LEGENDARY
+    damage: 5
+    abilities: ["LIGHTNING:0.30"]
+    enchants: ["loyalty:3"]
+    glow: true
+    description: ["The sea of stars obeys it."]
+
+  titan_mace:
+    name: "Titan Mace"
+    material: MACE
+    rarity: LEGENDARY
+    damage: 5
+    abilities: ["SHOCKWAVE:0.30", "CRIT:0.10"]
+    glow: true
+    description: ["Once wielded by a planet-sized giant."]
+
+  quantum_splitter:
+    name: "Quantum Splitter"
+    material: NETHERITE_SWORD
+    rarity: LEGENDARY
+    damage: 6
+    abilities: ["CRIT:0.25", "LIGHTNING:0.15"]
+    glow: true
+    description: ["Hits you in two universes at once."]
+
+  plasma_repeater:
+    name: "Plasma Repeater"
+    material: CROSSBOW
+    rarity: LEGENDARY
+    damage: 5
+    abilities: ["FIRE:0.35", "CRIT:0.20"]
+    enchants: ["quick_charge:3", "multishot:1"]
+    glow: true
+    description: ["Never stops firing."]
+
+  dark_star_mace:
+    name: "Dark Star Mace"
+    material: MACE
+    rarity: LEGENDARY
+    damage: 6
+    abilities: ["VOID_PULL:0.20", "BLIND:0.20"]
+    glow: true
+    description: ["A dead star, still hungry."]
+
+  # ---------- Mythic weapons ----------
   singularity_edge:
     name: "Singularity Edge"
     material: NETHERITE_SWORD
@@ -77,9 +296,7 @@ items:
     enchants: ["sharpness:5"]
     glow: true
     unbreakable: true
-    description:
-      - "A blade folded around a collapsed star."
-      - "Light itself bends toward its edge."
+    description: ["A blade folded around a collapsed star.", "Light itself bends toward its edge."]
 
   quasar_longbow:
     name: "Quasar Longbow"
@@ -91,8 +308,227 @@ items:
     enchants: ["quick_charge:3", "piercing:4"]
     glow: true
     unbreakable: true
+    description: ["Each bolt carries the fury of a quasar."]
+
+  big_bang:
+    name: "Big Bang"
+    material: MACE
+    rarity: MYTHIC
+    unique: true
+    damage: 8
+    abilities: ["SHOCKWAVE:0.35", "LIGHTNING:0.25"]
+    enchants: ["density:5", "wind_burst:2"]
+    glow: true
+    unbreakable: true
+    description: ["The hammer that started everything."]
+
+  devourer_of_galaxies:
+    name: "Devourer of Galaxies"
+    material: NETHERITE_AXE
+    rarity: MYTHIC
+    unique: true
+    damage: 9
+    abilities: ["LIFESTEAL:0.35", "VOID_PULL:0.20"]
+    enchants: ["sharpness:5"]
+    glow: true
+    unbreakable: true
+    description: ["It has eaten three galaxies already.", "It is still hungry."]
+
+  pulsar_trident:
+    name: "Pulsar Trident"
+    material: TRIDENT
+    rarity: MYTHIC
+    unique: true
+    damage: 8
+    abilities: ["LIGHTNING:0.40", "FREEZE:0.20"]
+    enchants: ["loyalty:3", "impaling:5"]
+    glow: true
+    unbreakable: true
+    description: ["Spins faster than any star."]
+
+  starborn_katana:
+    name: "Starborn Katana"
+    material: NETHERITE_SWORD
+    rarity: MYTHIC
+    unique: true
+    damage: 8
+    abilities: ["CRIT:0.35", "BLIND:0.20", "FIRE:0.20"]
+    enchants: ["sharpness:5"]
+    glow: true
+    unbreakable: true
+    description: ["Born in the heart of a new star."]
+
+
+  # ---------- New mythics ----------
+  chronoblade:
+    name: "Chronoblade"
+    material: NETHERITE_SWORD
+    rarity: MYTHIC
+    unique: true
+    damage: 9
+    abilities: ["CRIT:0.30", "FREEZE:0.30"]
+    enchants: ["sharpness:5"]
+    glow: true
+    unbreakable: true
+    description: ["Every swing slows time itself."]
+
+  eclipse_longbow:
+    name: "Eclipse Longbow"
+    material: BOW
+    rarity: MYTHIC
+    unique: true
+    damage: 8
+    abilities: ["BLIND:0.30", "VOID_PULL:0.20"]
+    enchants: ["power:5", "infinity:1"]
+    glow: true
+    unbreakable: true
+    description: ["Its arrows blot out the sun."]
+
+  starforge_hammer:
+    name: "Starforge Hammer"
+    material: MACE
+    rarity: MYTHIC
+    unique: true
+    damage: 9
+    abilities: ["FIRE:0.35", "SHOCKWAVE:0.30"]
+    enchants: ["density:5", "breach:4"]
+    glow: true
+    unbreakable: true
+    description: ["Used to hammer new stars into shape."]
+
+  wormhole_dagger:
+    name: "Wormhole Dagger"
+    material: GOLDEN_SWORD
+    rarity: MYTHIC
+    unique: true
+    damage: 8
+    abilities: ["VOID_PULL:0.40", "CRIT:0.20"]
+    enchants: ["sharpness:5"]
+    glow: true
+    unbreakable: true
+    description: ["Stab here, wound there."]
+
+  reaper_of_stars:
+    name: "Reaper of Stars"
+    material: NETHERITE_HOE
+    rarity: MYTHIC
+    unique: true
+    damage: 10
+    abilities: ["LIFESTEAL:0.30", "VOID_PULL:0.20"]
+    glow: true
+    unbreakable: true
+    description: ["When a star dies, this is what comes for it."]
+
+  world_eater_pickaxe:
+    name: "World Eater"
+    material: NETHERITE_PICKAXE
+    rarity: MYTHIC
+    unique: true
+    damage: 4
+    effects: ["haste:2", "night_vision:0"]
+    enchants: ["efficiency:5", "fortune:3"]
+    glow: true
+    unbreakable: true
+    description: ["Once mined an entire planet in a week."]
+
+  void_walker_helm:
+    name: "Helm of the Void Walker"
+    material: NETHERITE_HELMET
+    rarity: MYTHIC
+    unique: true
+    defense: 6
+    oxygen: true
+    effects: ["night_vision:0", "speed:1"]
+    glow: true
+    unbreakable: true
+    description: ["Walk where there is nothing at all."]
+
+  comet_treads:
+    name: "Comet Treads"
+    material: NETHERITE_BOOTS
+    rarity: MYTHIC
+    unique: true
+    defense: 5
+    effects: ["speed:2", "jump_boost:2"]
+    enchants: ["feather_falling:4"]
+    glow: true
+    unbreakable: true
+    description: ["Run like you have a tail of fire."]
+
+  infinity_leggings:
+    name: "Leggings of Infinity"
+    material: NETHERITE_LEGGINGS
+    rarity: MYTHIC
+    unique: true
+    defense: 7
+    effects: ["regeneration:0", "fire_resistance:0"]
+    glow: true
+    unbreakable: true
+    description: ["Woven from the edge of the universe."]
+
+  comet_leviathan:
+    name: "Comet Leviathan"
+    material: NETHER_STAR
+    rarity: MYTHIC
+    unique: true
+    mount: comet_leviathan
+    glow: true
+    description: ["The fastest flying mount in the galaxy.", "Seats you and three friends."]
+
+  # ---------- Mounts ----------
+  star_steed:
+    name: "Star Steed"
+    material: SADDLE
+    rarity: RARE
+    mount: star_steed
+    description: ["A fast white horse."]
+
+  dune_crawler:
+    name: "Dune Crawler"
+    material: ARMADILLO_SCUTE
+    rarity: RARE
+    mount: dune_crawler
+    description: ["A sturdy camel. Room for a friend."]
+
+  nebula_stallion:
+    name: "Nebula Stallion"
+    material: DIAMOND_HORSE_ARMOR
+    rarity: EPIC
+    mount: nebula_stallion
+    description: ["Black as deep space, twice as fast."]
+
+  meteor_runner:
+    name: "Meteor Runner"
+    material: GOLDEN_HORSE_ARMOR
+    rarity: EPIC
+    mount: meteor_runner
+    description: ["Survived a meteor strike. Barely."]
+
+  void_steed:
+    name: "Void Steed"
+    material: BONE
+    rarity: LEGENDARY
+    mount: void_steed
+    glow: true
+    description: ["A skeletal horse from the edge of space.", "The fastest horse there is."]
+
+  star_cruiser:
+    name: "Star Cruiser"
+    material: GHAST_TEAR
+    rarity: LEGENDARY
+    mount: star_cruiser
+    glow: true
+    description: ["A gentle flying giant.", "Fly it anywhere! Seats four."]
+
+  # ---------- Materials ----------
+  star_fragment:
+    name: "Star Fragment"
+    material: PRISMARINE_CRYSTALS
+    rarity: UNCOMMON
+    glow: true
     description:
-      - "Each bolt carries the fury of a quasar."
+      - "Crystallised starlight."
+      - "Trade it, or use /forge to make crates."
 
   # ---------- Armor ----------
   oxygen_mask:

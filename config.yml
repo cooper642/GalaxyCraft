@@ -54,6 +54,13 @@ daily:
   crate-every-days: 7
   streak-crate: nebula_cache
 
+quests:
+  # How many random quests each player gets per day (from quests.yml).
+  per-day: 3
+  # Bonus for finishing all of today's quests.
+  bonus-fragments: 20
+  bonus-crate: nebula_cache
+
 bounty:
   minimum: 10
 

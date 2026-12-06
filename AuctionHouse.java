@@ -157,6 +157,7 @@ public class AuctionHouse implements Listener {
         Text.msg(p, "&aListed " + name(item) + (item.getAmount() > 1 ? " &7x" + item.getAmount() : "")
                 + " &afor &b" + price + " " + currencyName() + "&a. &7(Ends in " + Gui.time(durationMs()) + ")");
         p.playSound(p.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 1f, 1.4f);
+        plugin.quests().progress(p, "SELL", "any", 1);
 
         CustomItemDef d = plugin.items().getDef(item);
         if (d != null && (d.unique() || d.rarity().atLeast(Rarity.LEGENDARY))) {

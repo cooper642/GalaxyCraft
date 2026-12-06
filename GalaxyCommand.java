@@ -149,6 +149,8 @@ public class GalaxyCommand implements TabExecutor {
         s.sendMessage(Text.c("  &e/daily &7- claim your daily reward"));
         s.sendMessage(Text.c("  &e/bounty [player amount] &7- see or place bounties"));
         s.sendMessage(Text.c("  &e/top &7- leaderboards"));
+        s.sendMessage(Text.c("  &e/quests &7- your daily quests"));
+        s.sendMessage(Text.c("  &7Mounts: right-click a mount item to ride it"));
         if (s.hasPermission("galaxycraft.admin")) {
             s.sendMessage(Text.c("  &c/galaxy give <player> <item> [amount]"));
             s.sendMessage(Text.c("  &c/galaxy crate <player> <crate> [amount]"));

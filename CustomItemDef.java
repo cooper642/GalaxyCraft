@@ -21,7 +21,8 @@ public record CustomItemDef(
         boolean unique,
         boolean oxygen,
         boolean glow,
-        boolean unbreakable
+        boolean unbreakable,
+        String mount
 ) {
     public record AbilityRoll(Ability ability, double chance) {}
 

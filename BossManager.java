@@ -473,7 +473,10 @@ public class BossManager implements Listener {
         }
         if (top == null) top = killer;
         if (killer != null && !helpers.contains(killer)) helpers.add(killer);
-        for (Player p : helpers) plugin.stats().addBossKill(p);
+        for (Player p : helpers) {
+            plugin.stats().addBossKill(p);
+            plugin.quests().progress(p, "BOSS", def.id(), 1);
+        }
 
         Bukkit.broadcastMessage(Text.c(Text.PREFIX + def.name() + " &7has been defeated"
                 + (top != null ? " &7by &e" + top.getName() : "") + "&7!"));

@@ -191,6 +191,7 @@ public class SpaceStation implements Listener {
             return;
         }
         if (SafeZoneListener.blockIfInCombat(plugin, p)) return;
+        if (p.isInsideVehicle()) p.leaveVehicle();
         p.teleport(spawn());
         p.playSound(spawn(), Sound.BLOCK_BEACON_POWER_SELECT, 1f, 1.2f);
         world.spawnParticle(Particle.PORTAL, spawn().clone().add(0, 1, 0), 80, 0.5, 1, 0.5, 0.5);

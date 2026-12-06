@@ -31,6 +31,7 @@ public class ExtraCommands implements TabExecutor {
             case "station" -> plugin.station().send(p);
             case "daily" -> plugin.daily().claim(p);
             case "top" -> plugin.stats().open(p);
+            case "quests" -> plugin.quests().open(p);
             case "bounty" -> {
                 if (args.length >= 2) plugin.bounties().place(p, args[0], args[1]);
                 else {

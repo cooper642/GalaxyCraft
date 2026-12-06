@@ -12,7 +12,9 @@ import dev.galaxycraft.crates.CrateListener;
 import dev.galaxycraft.crates.CrateManager;
 import dev.galaxycraft.items.ItemRegistry;
 import dev.galaxycraft.items.UniqueRegistry;
+import dev.galaxycraft.mounts.MountManager;
 import dev.galaxycraft.mythics.MythicsMenu;
+import dev.galaxycraft.quests.QuestManager;
 import dev.galaxycraft.planets.PlanetListener;
 import dev.galaxycraft.planets.PlanetManager;
 import dev.galaxycraft.rewards.DailyRewards;
@@ -50,6 +52,8 @@ public final class GalaxyCraft extends JavaPlugin {
     private Stats stats;
     private DailyRewards daily;
     private Bounties bounties;
+    private MountManager mounts;
+    private QuestManager quests;
 
     @Override
     public void onEnable() {
@@ -62,6 +66,8 @@ public final class GalaxyCraft extends JavaPlugin {
         saveIfMissing("items.yml");
         saveIfMissing("crates.yml");
         saveIfMissing("bosses.yml");
+        saveIfMissing("mounts.yml");
+        saveIfMissing("quests.yml");
 
         uniques = new UniqueRegistry(this);
         items = new ItemRegistry(this);
@@ -76,6 +82,8 @@ public final class GalaxyCraft extends JavaPlugin {
         bounties = new Bounties(this);
         bosses = new BossManager(this);
         station = new SpaceStation(this);
+        mounts = new MountManager(this);
+        quests = new QuestManager(this);
         loadContent();
         station.load();
 
@@ -93,6 +101,8 @@ public final class GalaxyCraft extends JavaPlugin {
         pm.registerEvents(stats, this);
         pm.registerEvents(daily, this);
         pm.registerEvents(bounties, this);
+        pm.registerEvents(mounts, this);
+        pm.registerEvents(quests, this);
 
         register("galaxy", new GalaxyCommand(this));
         PlayerCommands playerCommands = new PlayerCommands(this);
@@ -107,6 +117,7 @@ public final class GalaxyCraft extends JavaPlugin {
         register("daily", extra);
         register("bounty", extra);
         register("top", extra);
+        register("quests", extra);
 
         // Gear effects, planet gravity and oxygen - once per second.
         getServer().getScheduler().runTaskTimer(this, planets::tick, 20L, 20L);
@@ -115,6 +126,8 @@ public final class GalaxyCraft extends JavaPlugin {
         getServer().getScheduler().runTaskTimer(this, auctions::expireTick, 600L, 1200L);
         getServer().getScheduler().runTaskTimer(this, bosses::tick, 40L, 20L);
         getServer().getScheduler().runTaskTimer(this, stats::scan, 200L, 600L);
+        getServer().getScheduler().runTaskTimer(this, mounts::tick, 20L, 20L);
+        getServer().getScheduler().runTaskTimer(this, quests::save, 600L, 600L);
 
         getLogger().info("GalaxyCraft enabled - the galaxy awaits!");
     }
@@ -126,6 +139,8 @@ public final class GalaxyCraft extends JavaPlugin {
         if (auctions != null) auctions.save();
         if (bosses != null) bosses.shutdown();
         if (stats != null) stats.save();
+        if (mounts != null) mounts.removeAll();
+        if (quests != null) quests.save();
         if (uniques != null) uniques.save();
     }
 
@@ -134,6 +149,8 @@ public final class GalaxyCraft extends JavaPlugin {
         crates.load();
         planets.load();
         bosses.load();
+        mounts.load();
+        quests.load();
     }
 
     public void reloadAll() {
@@ -174,4 +191,6 @@ public final class GalaxyCraft extends JavaPlugin {
     public Stats stats() { return stats; }
     public DailyRewards daily() { return daily; }
     public Bounties bounties() { return bounties; }
+    public MountManager mounts() { return mounts; }
+    public QuestManager quests() { return quests; }
 }

@@ -17,7 +17,7 @@ cd GalaxyCraft
 mvn package
 ```
 
-The plugin appears at `target/GalaxyCraft-0.3.0.jar`.
+The plugin appears at `target/GalaxyCraft-0.4.0.jar`.
 
 **No Java/Maven on your computer?** Push this folder to a GitHub repository. The included workflow
 (`.github/workflows/build.yml`) builds it automatically. Open the **Actions** tab, click the latest run,
@@ -27,7 +27,7 @@ IntelliJ IDEA (free Community edition) also works: *Open* the folder, then run *
 
 ## 2. Install
 
-1. Put `GalaxyCraft-0.3.0.jar` in your server's `plugins/` folder.
+1. Put `GalaxyCraft-0.4.0.jar` in your server's `plugins/` folder.
 2. Start the server once. It creates `plugins/GalaxyCraft/` with `config.yml`, `items.yml` and `crates.yml`.
 3. Edit those files however you like, then run `/galaxy reload` (or restart).
 
@@ -118,6 +118,20 @@ Pay Star Fragments to put a bounty on someone. Whoever defeats them collects all
 ### Leaderboards: `/top`
 Top explorers, richest players, mythic hoarders, boss slayers, bounty hunters and best daily streaks.
 
+### Quests: `/quests`
+Every day each player gets 3 random quests from `quests.yml`: kill mobs on a planet, beat a boss, mine diamonds,
+open crates, trade, win PvP fights and more. Each quest pays Star Fragments (some give crates too), and finishing all
+three gives a bonus Nebula Cache. New quests every day at midnight (server time).
+
+### Mounts
+Mount items come from crates. Right-click one to summon your mount and ride it; get off (or right-click again)
+and it disappears. Mounts can't be hurt, stolen, bred or have their saddle taken.
+- **Star Steed**, **Nebula Stallion** (fast horses), **Meteor Runner** (zombie horse), **Void Steed** (skeleton horse, fastest)
+- **Dune Crawler** (camel, two seats)
+- **Star Cruiser** (flying happy ghast, four seats) and the mythic **Comet Leviathan** (fastest flyer)
+
+Mount stats are in `mounts.yml`.
+
 ### Safe zones
 No PvP on Terra Prime (your main world) or the Galaxy Station. Change which worlds are safe under `safe-zones:` in
 config.yml. After a PvP hit you can't warp away for 10 seconds, so nobody can escape mid-fight.
@@ -140,6 +154,7 @@ config.yml. After a PvP hit you can't warp away for 10 seconds, so nobody can es
 | `/daily` | everyone | Daily reward |
 | `/bounty`, `/bounty <player> <amount>` | everyone | Wanted list / place a bounty |
 | `/top` | everyone | Leaderboards |
+| `/quests` | everyone | Today's quests |
 | `/galaxy boss spawn <boss>` / `killall` | op | Test or clear bosses |
 | `/galaxy station rebuild` | op | Rebuild the station's launch pads |
 | `/galaxy give <player> <item> [amount]` | op | Give a custom item |
@@ -172,5 +187,5 @@ Then add it to a crate in `crates.yml` with a weight, and run `/galaxy reload`.
 - `uniques.yml`: which one-of-a-kind items exist and who first claimed them
 - `players.yml`: which planets each player has discovered
 - `auctions.yml`: Auction House listings and Collection Boxes
-- `bosses.yml`: boss settings (you can edit these)
+- `bosses.yml`, `quests.yml`, `mounts.yml`: boss, quest and mount settings (you can edit these)
 - `station.yml`, `stats.yml`, `daily.yml`, `bounties.yml`: saved data
