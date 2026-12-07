@@ -78,6 +78,10 @@ public class GalaxyCommand implements TabExecutor {
                     sender.sendMessage(Text.c("  &7Bosses: " + String.join(", ", plugin.bosses().ids())));
                 }
             }
+            case "admin", "panel" -> {
+                if (sender instanceof Player p) plugin.admin().openMain(p);
+                else Text.msg(sender, "&cOpen this in-game.");
+            }
             case "event" -> {
                 if (args.length >= 2 && args[1].equalsIgnoreCase("stop")) {
                     plugin.events().end(true);
@@ -170,6 +174,7 @@ public class GalaxyCommand implements TabExecutor {
         s.sendMessage(Text.c("  &e/rank &7- your rank and the next promotion"));
         s.sendMessage(Text.c("  &7Mounts: right-click a mount item to ride it"));
         if (s.hasPermission("galaxycraft.admin")) {
+            s.sendMessage(Text.c("  &c/galaxy admin &7- switch planets, crates, commands & features on/off"));
             s.sendMessage(Text.c("  &c/galaxy give <player> <item> [amount]"));
             s.sendMessage(Text.c("  &c/galaxy crate <player> <crate> [amount]"));
             s.sendMessage(Text.c("  &c/galaxy items | crates | uniques"));
@@ -194,7 +199,7 @@ public class GalaxyCommand implements TabExecutor {
         List<String> out = new ArrayList<>();
         if (!sender.hasPermission("galaxycraft.admin")) return out;
         if (args.length == 1) {
-            out.addAll(List.of("help", "give", "crate", "items", "crates", "uniques", "unique", "boss", "station", "event", "reload"));
+            out.addAll(List.of("help", "admin", "give", "crate", "items", "crates", "uniques", "unique", "boss", "station", "event", "reload"));
         } else if (args.length == 2 && args[0].equalsIgnoreCase("event")) {
             out.addAll(List.of("start", "stop"));
         } else if (args.length == 3 && args[0].equalsIgnoreCase("event")) {

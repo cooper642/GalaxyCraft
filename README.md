@@ -17,7 +17,7 @@ cd GalaxyCraft
 mvn package
 ```
 
-The plugin appears at `target/GalaxyCraft-0.5.0.jar`.
+The plugin appears at `target/GalaxyCraft-0.6.0.jar`.
 
 **No Java/Maven on your computer?** Push this folder to a GitHub repository. The included workflow
 (`.github/workflows/build.yml`) builds it automatically. Open the **Actions** tab, click the latest run,
@@ -27,7 +27,7 @@ IntelliJ IDEA (free Community edition) also works: *Open* the folder, then run *
 
 ## 2. Install
 
-1. Put `GalaxyCraft-0.5.0.jar` in your server's `plugins/` folder.
+1. Put `GalaxyCraft-0.6.0.jar` in your server's `plugins/` folder.
 2. Start the server once. It creates `plugins/GalaxyCraft/` with `config.yml`, `items.yml` and `crates.yml`.
 3. Edit those files however you like, then run `/galaxy reload` (or restart).
 
@@ -181,6 +181,16 @@ config.yml. After a PvP hit you can't warp away for 10 seconds, so nobody can es
 
 ---
 
+## Admin panel: `/galaxy admin`
+A click menu for ops. Green = on, red = off; changes work instantly and are saved in `toggles.yml`.
+- **Planets:** close a planet (players can't warp there, its boss stops spawning, events skip it)
+- **Crates:** stop a crate from being opened or forged (players keep the crate items)
+- **Player commands:** turn off any of /planet, /station, /quests, /daily, /forge, /trade, /ah, /bounty, /upgrades,
+  /enhance, /recruit, /mythics, /top, /rank
+- **Features:** Keep Inventory (works on every planet at once), planet bosses, galaxy events, PvP gear drops, mounts
+
+Ops can still use anything that's switched off, so they can test it.
+
 ## Commands
 
 | Command | Who | What |
@@ -204,6 +214,7 @@ config.yml. After a PvP hit you can't warp away for 10 seconds, so nobody can es
 | `/galaxy event start <type> [planet]` / `stop` | op | Start or stop an event |
 | `/galaxy boss spawn <boss>` / `killall` | op | Test or clear bosses |
 | `/galaxy station rebuild` | op | Rebuild the station's launch pads |
+| `/galaxy admin` | op | Switch planets, crates, commands and features on/off |
 | `/galaxy give <player> <item> [amount]` | op | Give a custom item |
 | `/galaxy crate <player> <crate> [amount]` | op | Give crates |
 | `/galaxy items` / `crates` / `uniques` | op | List everything |

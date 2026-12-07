@@ -98,6 +98,10 @@ public class MountManager implements Listener {
         CustomItemDef item = plugin.items().getDef(p.getInventory().getItemInMainHand());
         if (item == null || item.mount() == null) return;
         e.setCancelled(true);
+        if (!plugin.admin().featureOn("mounts") && !p.hasPermission("galaxycraft.admin")) {
+            Text.msg(p, "&cMounts are turned off right now.");
+            return;
+        }
         long now = System.currentTimeMillis();
         Long last = lastUse.get(p.getUniqueId());
         if (last != null && now - last < 1000) return;

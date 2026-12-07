@@ -1,6 +1,7 @@
 package dev.galaxycraft.crates;
 
 import dev.galaxycraft.GalaxyCraft;
+import dev.galaxycraft.util.Text;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -30,6 +31,10 @@ public class CrateListener implements Listener {
         CrateManager.CrateDef crate = plugin.crates().getCrate(hand);
         if (crate == null) return;
         e.setCancelled(true);
+        if (!plugin.admin().crateOn(crate.id()) && !p.hasPermission("galaxycraft.admin")) {
+            Text.msg(p, "&cThis crate can't be opened right now. &7(Keep it, it'll work when it's switched back on.)");
+            return;
+        }
         if (p.getOpenInventory().getTopInventory().getHolder() instanceof CrateManager.CrateGui) return;
 
         ItemStack one = hand.clone();

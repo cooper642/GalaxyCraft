@@ -100,14 +100,14 @@ public class PlayerCommands implements TabExecutor {
         if (args.length == 0) {
             Text.msg(p, "&dStar Forge &7- you have &b" + have + " " + currency.name() + "s");
             for (CrateManager.CrateDef c : plugin.crates().all()) {
-                if (c.forgeCost() <= 0) continue;
+                if (c.forgeCost() <= 0 || !plugin.admin().crateOn(c.id())) continue;
                 p.sendMessage(Text.c("  &e/forge " + c.id() + " &8- " + c.name() + " &7for &b" + c.forgeCost()
                         + (have >= c.forgeCost() ? " &a✔" : "")));
             }
             return;
         }
         CrateManager.CrateDef c = plugin.crates().get(args[0]);
-        if (c == null || c.forgeCost() <= 0) {
+        if (c == null || c.forgeCost() <= 0 || (!plugin.admin().crateOn(c.id()) && !p.hasPermission("galaxycraft.admin"))) {
             Text.msg(p, "&cThat crate can't be forged. Type /forge to see the list.");
             return;
         }

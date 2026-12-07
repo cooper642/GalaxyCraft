@@ -93,6 +93,7 @@ public class CombatListener implements Listener {
         Player victim = e.getEntity();
         Player killer = victim.getKiller();
         if (killer == null || killer.equals(victim)) return;
+        if (!plugin.admin().featureOn("pvp-drops")) return;
 
         boolean announce = plugin.getConfig().getBoolean("pvp.announce-uniques", true);
 

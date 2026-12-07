@@ -1,5 +1,6 @@
 package dev.galaxycraft;
 
+import dev.galaxycraft.admin.AdminPanel;
 import dev.galaxycraft.auction.AuctionHouse;
 import dev.galaxycraft.bosses.BossManager;
 import dev.galaxycraft.bounties.Bounties;
@@ -69,6 +70,7 @@ public final class GalaxyCraft extends JavaPlugin {
     private PlanetEvents events;
     private Ranks ranks;
     private SafeZoneListener safeZones;
+    private AdminPanel admin;
 
     @Override
     public void onEnable() {
@@ -86,6 +88,7 @@ public final class GalaxyCraft extends JavaPlugin {
         }
         reloadConfig();
 
+        admin = new AdminPanel(this);
         uniques = new UniqueRegistry(this);
         items = new ItemRegistry(this);
         crates = new CrateManager(this);
@@ -118,6 +121,7 @@ public final class GalaxyCraft extends JavaPlugin {
         pm.registerEvents(auctions, this);
         pm.registerEvents(recruiter, this);
         pm.registerEvents(safeZones, this);
+        pm.registerEvents(admin, this);
         pm.registerEvents(bosses, this);
         pm.registerEvents(station, this);
         pm.registerEvents(stats, this);
@@ -224,8 +228,9 @@ public final class GalaxyCraft extends JavaPlugin {
             getLogger().warning("Command /" + name + " missing from plugin.yml");
             return;
         }
-        cmd.setExecutor(exec);
-        cmd.setTabCompleter(exec);
+        TabExecutor e = AdminPanel.COMMANDS.containsKey(name) ? admin.guard(name, exec) : exec;
+        cmd.setExecutor(e);
+        cmd.setTabCompleter(e);
     }
 
     public static GalaxyCraft get() { return instance; }
@@ -255,4 +260,5 @@ public final class GalaxyCraft extends JavaPlugin {
     public PlanetEvents events() { return events; }
     public Ranks ranks() { return ranks; }
     public SafeZoneListener safeZones() { return safeZones; }
+    public AdminPanel admin() { return admin; }
 }

@@ -71,7 +71,7 @@ public class PlanetEvents {
             }
             return;
         }
-        if (!enabled() || Bukkit.getOnlinePlayers().isEmpty()) return;
+        if (!enabled() || !plugin.admin().featureOn("events") || Bukkit.getOnlinePlayers().isEmpty()) return;
         if (nextEvent == 0) nextEvent = now + intervalMs();
         if (now >= nextEvent) {
             nextEvent = now + intervalMs();
@@ -214,6 +214,7 @@ public class PlanetEvents {
             if (w == null) continue;
             if (plugin.safeZones() != null && plugin.safeZones().isSafe(w)) continue;
             if (needsBoss && !plugin.bosses().hasBossFor(p.id())) continue;
+            if (!plugin.admin().planetOn(p.id())) continue;
             int n = w.getPlayers().size();
             if (n > bestCount) {
                 bestCount = n;

@@ -171,6 +171,13 @@ public class PlanetManager {
     }
 
     public void travel(Player player, Planet planet) {
+        if (!plugin.admin().planetOn(planet.id())) {
+            if (!player.hasPermission("galaxycraft.admin")) {
+                Text.msg(player, "&c" + Text.c(planet.display()) + " &cis closed right now.");
+                return;
+            }
+            Text.msg(player, "&8(This planet is closed to players; you can go because you're an admin.)");
+        }
         if (dev.galaxycraft.combat.SafeZoneListener.blockIfInCombat(plugin, player)) return;
         long now = System.currentTimeMillis();
         long cd = (long) (plugin.getConfig().getLong("travel.cooldown-seconds", 30) * 1000L * plugin.upgrades().warpMultiplier(player));
@@ -297,7 +304,7 @@ public class PlanetManager {
             if (mc != null && planet.mobCrateChance() > 0) lore.add("&7Mobs may drop " + mc.name());
             lore.add("");
             lore.add(hasDiscovered(p, planet) ? "&a✔ Discovered" : "&e? Undiscovered &7(bonus reward!)");
-            lore.add("&eClick to warp");
+            lore.add(plugin.admin().planetOn(planet.id()) ? "&eClick to warp" : "&c&lCLOSED &7(switched off by an admin)");
             m.setLore(Text.c(lore));
             if (p.getWorld().getName().equals(planet.worldName())) m.setEnchantmentGlintOverride(true);
             icon.setItemMeta(m);

@@ -226,7 +226,7 @@ public class BossManager implements Listener {
     /** Spawns this planet's boss near a random player there right now (used by the Boss Rush event). */
     public boolean spawnForPlanet(String planetId) {
         Planet planet = plugin.planets().get(planetId);
-        if (planet == null) return false;
+        if (planet == null || !plugin.admin().featureOn("bosses") || !plugin.admin().planetOn(planetId)) return false;
         World w = Bukkit.getWorld(planet.worldName());
         if (w == null) return false;
         List<Player> players = new ArrayList<>();
@@ -298,9 +298,10 @@ public class BossManager implements Listener {
         }
 
         // Timed spawns
+        if (!plugin.admin().featureOn("bosses")) return;
         for (BossDef def : defs.values()) {
             Planet planet = plugin.planets().get(def.planet());
-            if (planet == null) continue;
+            if (planet == null || !plugin.admin().planetOn(planet.id())) continue;
             World w = Bukkit.getWorld(planet.worldName());
             if (w == null) continue;
             List<Player> players = new ArrayList<>();
