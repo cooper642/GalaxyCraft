@@ -1,0 +1,182 @@
+# ============================================
+#  GalaxyCraft - quests
+#
+#  Every day each player gets a few random quests from this list (see config.yml: quests.per-day).
+#  Finish all of them for a bonus crate.
+#
+#  type:    KILL   - kill mobs            (target: mob type like zombie, or "any")
+#           PVP    - defeat players       (target: any)
+#           BOSS   - defeat planet bosses (target: boss id from bosses.yml, or "any")
+#           VISIT  - warp to planets      (target: planet id, or "any")
+#           CRATE  - open loot crates     (target: crate id, or "any")
+#           FORGE  - forge crates         (target: crate id, or "any")
+#           MINE   - break blocks         (target: block type, several with |, or "any")
+#           FISH   - catch fish           (target: any)
+#           TRADE  - finish trades        (target: any)
+#           SELL   - list items on /ah    (target: any)
+#  planet:  (optional) only counts on this planet
+#  reward:  fragments and/or a crate
+# ============================================
+quests:
+  zombie_hunter:
+    name: "Zombie Hunter"
+    description: "Kill 15 zombies"
+    type: KILL
+    target: zombie
+    amount: 15
+    reward: {fragments: 10}
+
+  monster_slayer:
+    name: "Monster Slayer"
+    description: "Kill 40 monsters anywhere"
+    type: KILL
+    target: any
+    amount: 40
+    reward: {fragments: 15}
+
+  ember_patrol:
+    name: "Ember Patrol"
+    description: "Kill 20 mobs on Ember-9"
+    type: KILL
+    target: any
+    planet: ember
+    amount: 20
+    reward: {fragments: 20}
+
+  moon_sweep:
+    name: "Moon Sweep"
+    description: "Kill 15 mobs on Lunara"
+    type: KILL
+    target: any
+    planet: lunara
+    amount: 15
+    reward: {fragments: 15}
+
+  void_hunter:
+    name: "Void Hunter"
+    description: "Kill 15 mobs in the Void Expanse"
+    type: KILL
+    target: any
+    planet: void
+    amount: 15
+    reward: {fragments: 25, crate: nebula_cache}
+
+  enderman_cleanup:
+    name: "Tall Problems"
+    description: "Kill 10 endermen"
+    type: KILL
+    target: enderman
+    amount: 10
+    reward: {fragments: 15}
+
+  blaze_buster:
+    name: "Blaze Buster"
+    description: "Kill 8 blazes"
+    type: KILL
+    target: blaze
+    amount: 8
+    reward: {fragments: 15}
+
+  boss_slayer:
+    name: "Boss Slayer"
+    description: "Help defeat any planet boss"
+    type: BOSS
+    target: any
+    amount: 1
+    reward: {fragments: 40, crate: comet_strongbox}
+
+  titan_breaker:
+    name: "Titan Breaker"
+    description: "Help defeat the Magma Titan"
+    type: BOSS
+    target: magma_titan
+    amount: 1
+    reward: {fragments: 30, crate: nebula_cache}
+
+  galaxy_tour:
+    name: "Galaxy Tour"
+    description: "Warp to planets 3 times"
+    type: VISIT
+    target: any
+    amount: 3
+    reward: {fragments: 8}
+
+  edge_of_space:
+    name: "Edge of Space"
+    description: "Warp to the Void Expanse"
+    type: VISIT
+    target: void
+    amount: 1
+    reward: {fragments: 10}
+
+  unboxing:
+    name: "Unboxing Day"
+    description: "Open 3 loot crates"
+    type: CRATE
+    target: any
+    amount: 3
+    reward: {fragments: 12}
+
+  blacksmith:
+    name: "Star Smith"
+    description: "Forge a crate with /forge"
+    type: FORGE
+    target: any
+    amount: 1
+    reward: {fragments: 10}
+
+  diamond_digger:
+    name: "Diamond Digger"
+    description: "Mine 5 diamond ore"
+    type: MINE
+    target: "diamond_ore|deepslate_diamond_ore"
+    amount: 5
+    reward: {fragments: 20}
+
+  debris_finder:
+    name: "Ancient Salvage"
+    description: "Mine 3 ancient debris"
+    type: MINE
+    target: ancient_debris
+    amount: 3
+    reward: {fragments: 25}
+
+  rock_breaker:
+    name: "Rock Breaker"
+    description: "Break 300 blocks"
+    type: MINE
+    target: any
+    amount: 300
+    reward: {fragments: 10}
+
+  space_angler:
+    name: "Space Angler"
+    description: "Catch 10 fish"
+    type: FISH
+    target: any
+    amount: 10
+    reward: {fragments: 10}
+
+  trader:
+    name: "Galactic Trader"
+    description: "Finish a trade with another player"
+    type: TRADE
+    target: any
+    amount: 1
+    reward: {fragments: 10}
+
+  merchant:
+    name: "Merchant"
+    description: "List an item on the Auction House"
+    type: SELL
+    target: any
+    amount: 1
+    reward: {fragments: 8}
+
+  gladiator:
+    name: "Gladiator"
+    description: "Defeat 3 players in PvP"
+    type: PVP
+    target: any
+    amount: 3
+    reward: {fragments: 30, crate: nebula_cache}

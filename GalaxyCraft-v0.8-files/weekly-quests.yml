@@ -1,0 +1,115 @@
+# ============================================
+#  GalaxyCraft - weekly quests
+#
+#  Same format as quests.yml. Each player gets a few of these every Monday (config.yml: quests.weekly-per-week)
+#  and has all week to finish them. Finishing all of them gives a big bonus.
+#  Extra type for weekly quests:
+#    QUEST - complete daily quests
+# ============================================
+quests:
+  boss_hunter_week:
+    name: "Boss Hunter"
+    description: "Help defeat 5 planet bosses"
+    type: BOSS
+    target: any
+    amount: 5
+    reward: {fragments: 150, crate: relic_vault}
+
+  daily_grinder:
+    name: "Dedicated Explorer"
+    description: "Complete 12 daily quests"
+    type: QUEST
+    target: any
+    amount: 12
+    reward: {fragments: 150}
+
+  planet_hopper:
+    name: "Planet Hopper"
+    description: "Warp to planets 20 times"
+    type: VISIT
+    target: any
+    amount: 20
+    reward: {fragments: 60}
+
+  mass_slayer:
+    name: "Mass Slayer"
+    description: "Kill 400 monsters"
+    type: KILL
+    target: any
+    amount: 400
+    reward: {fragments: 120, crate: comet_strongbox}
+
+  deep_miner:
+    name: "Deep Miner"
+    description: "Mine 25 diamond ore"
+    type: MINE
+    target: "diamond_ore|deepslate_diamond_ore"
+    amount: 25
+    reward: {fragments: 120}
+
+  debris_week:
+    name: "Netherite Rush"
+    description: "Mine 15 ancient debris"
+    type: MINE
+    target: ancient_debris
+    amount: 15
+    reward: {fragments: 120}
+
+  crate_collector:
+    name: "Crate Collector"
+    description: "Open 15 loot crates"
+    type: CRATE
+    target: any
+    amount: 15
+    reward: {fragments: 80, crate: comet_strongbox}
+
+  champion:
+    name: "Arena Champion"
+    description: "Defeat 15 players in PvP"
+    type: PVP
+    target: any
+    amount: 15
+    reward: {fragments: 150, crate: relic_vault}
+
+  big_fisher:
+    name: "Cosmic Fisher"
+    description: "Catch 60 fish"
+    type: FISH
+    target: any
+    amount: 60
+    reward: {fragments: 70}
+
+  tycoon:
+    name: "Space Tycoon"
+    description: "List 8 items on the Auction House"
+    type: SELL
+    target: any
+    amount: 8
+    reward: {fragments: 60}
+
+  ocean_expedition:
+    name: "Ocean Expedition"
+    description: "Kill 100 mobs on Aquaria"
+    type: KILL
+    target: any
+    planet: aquaria
+    amount: 100
+    reward: {fragments: 100}
+
+  crystal_expedition:
+    name: "Crystal Expedition"
+    description: "Kill 100 mobs on Crystallis"
+    type: KILL
+    target: any
+    planet: crystallis
+    amount: 100
+    reward: {fragments: 100}
+
+  jungle_expedition:
+    name: "Jungle Expedition"
+    description: "Kill 100 mobs on Verdantia"
+    type: KILL
+    target: any
+    planet: verdantia
+    amount: 100
+    reward: {fragments: 100}
