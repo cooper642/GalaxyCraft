@@ -58,6 +58,21 @@ public class AdminPanel implements Listener {
         COMMANDS.put("mythics", Material.NETHER_STAR);
         COMMANDS.put("top", Material.GOLDEN_HELMET);
         COMMANDS.put("rank", Material.NAME_TAG);
+        COMMANDS.put("home", Material.RED_BED);
+        COMMANDS.put("tpa", Material.ENDER_PEARL);
+        COMMANDS.put("bank", Material.GOLD_BLOCK);
+        COMMANDS.put("sell", Material.HOPPER);
+    }
+
+    /** Commands that are switched on/off together with another one (e.g. /sethome goes with /home). */
+    public static final Map<String, String> GROUP = Map.of(
+            "sethome", "home", "delhome", "home", "homes", "home",
+            "tpahere", "tpa", "tpaccept", "tpa", "tpdeny", "tpa", "worth", "sell");
+
+    /** The on/off switch a command belongs to, or null if it can't be switched off. */
+    public static String switchFor(String command) {
+        String key = GROUP.getOrDefault(command, command);
+        return COMMANDS.containsKey(key) ? key : null;
     }
 
     /** Whole features that can be switched off: key -> (icon, name, description). */
@@ -171,7 +186,12 @@ public class AdminPanel implements Listener {
                 for (CrateManager.CrateDef c : plugin.crates().all()) entries.add(new String[]{c.id(), c.material().name(), c.name(), "&8forge cost: " + c.forgeCost()});
             }
             case "commands" -> {
-                for (Map.Entry<String, Material> e : COMMANDS.entrySet()) entries.add(new String[]{e.getKey(), e.getValue().name(), "&f/" + e.getKey(), ""});
+                for (Map.Entry<String, Material> e : COMMANDS.entrySet()) {
+                    String extra = e.getKey().equals("home") ? "Also /sethome, /homes, /delhome"
+                            : e.getKey().equals("tpa") ? "Also /tpahere, /tpaccept, /tpdeny"
+                            : e.getKey().equals("sell") ? "Also /worth" : "";
+                    entries.add(new String[]{e.getKey(), e.getValue().name(), "&f/" + e.getKey(), extra});
+                }
             }
             case "features" -> {
                 for (String[] f : FEATURES) entries.add(new String[]{f[0], f[1], "&f" + f[2], f[3]});

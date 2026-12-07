@@ -17,7 +17,7 @@ cd GalaxyCraft
 mvn package
 ```
 
-The plugin appears at `target/GalaxyCraft-0.6.0.jar`.
+The plugin appears at `target/GalaxyCraft-0.8.0.jar`.
 
 **No Java/Maven on your computer?** Push this folder to a GitHub repository. The included workflow
 (`.github/workflows/build.yml`) builds it automatically. Open the **Actions** tab, click the latest run,
@@ -27,7 +27,7 @@ IntelliJ IDEA (free Community edition) also works: *Open* the folder, then run *
 
 ## 2. Install
 
-1. Put `GalaxyCraft-0.6.0.jar` in your server's `plugins/` folder.
+1. Put `GalaxyCraft-0.8.0.jar` in your server's `plugins/` folder.
 2. Start the server once. It creates `plugins/GalaxyCraft/` with `config.yml`, `items.yml` and `crates.yml`.
 3. Edit those files however you like, then run `/galaxy reload` (or restart).
 
@@ -125,7 +125,7 @@ Pay Star Fragments to put a bounty on someone. Whoever defeats them collects all
 Top explorers, richest players, mythic hoarders, boss slayers, bounty hunters and best daily streaks.
 
 ### Star Fragment economy
-By default **Star Fragments only come from quests** (`economy.fragments-only-from-quests: true` in config.yml).
+By default **Star Fragments come from quests and from selling items** (`/sell`, up to 150 a day) (`economy.fragments-only-from-quests: true` in config.yml).
 Mobs, bosses and crates don't drop them, and `/daily` gives a Supply Pod instead. Players can still trade them,
 sell for them on `/ah`, and collect bounties. Set the option to `false` to turn the other sources back on.
 
@@ -181,12 +181,35 @@ config.yml. After a PvP hit you can't warp away for 10 seconds, so nobody can es
 
 ---
 
+### Bank: `/bank`
+Keep Star Fragments safe: banked fragments can't be dropped or lost. Whenever something costs fragments (forging,
+upgrades, the Auction House, bounties, villagers, /enhance) they come from your inventory first, then your bank.
+Use the menu buttons or `/bank deposit <amount|all>`, `/bank withdraw <amount|all>`, `/bank balance`.
+
+### Selling: `/sell`
+Sell **any** item to the server for Star Fragments, paid straight into your bank.
+- `/sell` opens a chest: put items in and press **SELL**. Anything that can't be sold is given back.
+- `/sell hand` sells what you're holding; `/sell all` sells every plain item in your inventory (never custom gear,
+  crates, tools, weapons or armor). `/worth` shows what the held item sells for.
+- Prices are low on purpose (about 64 cobblestone or 1 diamond = 1 fragment). Part-fragments are saved until they add
+  up to a whole one. Custom gear sells by rarity; Mythics and Star Fragments can't be sold.
+- Each player can earn at most **150 fragments a day** from selling (`sell: daily-limit` in config.yml).
+- Prices are in `sell-prices.yml` (wildcards like `"*_LOG"` work).
+
+### Homes & teleport requests
+- `/sethome [name]` saves where you're standing (up to 3 homes; not on the station). `/home [name]` takes you back,
+  `/homes` lists them with clickable [GO] buttons, `/delhome <name>` deletes one.
+- `/tpa <player>` asks to teleport to someone; `/tpahere <player>` asks them to come to you. They click
+  [ACCEPT] or [DENY] (or type `/tpaccept` / `/tpdeny`). Requests expire after 60 seconds.
+- Every teleport has a 3-second warm-up. Moving or getting hurt cancels it, and you can't teleport during PvP combat.
+- You can't teleport to a home or player on a closed planet. Settings: `homes:` and `teleport:` in config.yml.
+
 ## Admin panel: `/galaxy admin`
 A click menu for ops. Green = on, red = off; changes work instantly and are saved in `toggles.yml`.
 - **Planets:** close a planet (players can't warp there, its boss stops spawning, events skip it)
 - **Crates:** stop a crate from being opened or forged (players keep the crate items)
 - **Player commands:** turn off any of /planet, /station, /quests, /daily, /forge, /trade, /ah, /bounty, /upgrades,
-  /enhance, /recruit, /mythics, /top, /rank
+  /enhance, /recruit, /mythics, /top, /rank, /home (with /sethome, /homes, /delhome), /tpa (with /tpahere, /tpaccept, /tpdeny), /bank and /sell (with /worth)
 - **Features:** Keep Inventory (works on every planet at once), planet bosses, galaxy events, PvP gear drops, mounts
 
 Ops can still use anything that's switched off, so they can test it.
@@ -208,6 +231,10 @@ Ops can still use anything that's switched off, so they can test it.
 | `/bounty`, `/bounty <player> <amount>` | everyone | Wanted list / place a bounty |
 | `/top` | everyone | Leaderboards |
 | `/quests` | everyone | Daily and weekly quests |
+| `/bank`, `/bank deposit/withdraw <amount|all>` | everyone | Bank |
+| `/sell`, `/sell hand`, `/sell all`, `/worth` | everyone | Sell items for Star Fragments |
+| `/sethome`, `/home`, `/homes`, `/delhome` | everyone | Homes |
+| `/tpa`, `/tpahere`, `/tpaccept`, `/tpdeny` | everyone | Teleport requests |
 | `/upgrades` | everyone | Ship upgrades |
 | `/enhance`, `/enhance confirm` | everyone | Upgrade held weapon/armor |
 | `/rank` | everyone | Your rank and the ladder |
@@ -245,5 +272,6 @@ Then add it to a crate in `crates.yml` with a weight, and run `/galaxy reload`.
 - `uniques.yml`: which one-of-a-kind items exist and who first claimed them
 - `players.yml`: which planets each player has discovered
 - `auctions.yml`: Auction House listings and Collection Boxes
+- `bank.yml`: bank balances; `sell-prices.yml`: what items sell for (you can edit this)
 - `bosses.yml`, `quests.yml`, `mounts.yml`: boss, quest and mount settings (you can edit these)
 - `station.yml`, `stats.yml`, `daily.yml`, `bounties.yml`: saved data

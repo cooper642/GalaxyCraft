@@ -69,6 +69,50 @@ commands:
     description: Your rank and the next promotion
     aliases: [ranks]
     permission: galaxycraft.rank
+  sethome:
+    description: Set a home where you're standing
+    usage: /sethome [name]
+    permission: galaxycraft.home
+  home:
+    description: Teleport to one of your homes
+    usage: /home [name]
+    permission: galaxycraft.home
+  delhome:
+    description: Delete a home
+    usage: /delhome <name>
+    permission: galaxycraft.home
+  homes:
+    description: List your homes
+    permission: galaxycraft.home
+  tpa:
+    description: Ask to teleport to a player
+    usage: /tpa <player>
+    permission: galaxycraft.tpa
+  tpahere:
+    description: Ask a player to teleport to you
+    usage: /tpahere <player>
+    permission: galaxycraft.tpa
+  tpaccept:
+    description: Accept a teleport request
+    aliases: [tpyes]
+    permission: galaxycraft.tpa
+  tpdeny:
+    description: Deny a teleport request
+    aliases: [tpno]
+    permission: galaxycraft.tpa
+  bank:
+    description: Keep your Star Fragments safe in the bank
+    usage: /bank [deposit|withdraw|balance] [amount|all]
+    aliases: [balance, bal]
+    permission: galaxycraft.bank
+  sell:
+    description: Sell items for Star Fragments
+    usage: /sell [hand|all]
+    permission: galaxycraft.sell
+  worth:
+    description: See what the item in your hand sells for
+    aliases: [price]
+    permission: galaxycraft.sell
 
 permissions:
   galaxycraft.admin:
@@ -103,4 +147,12 @@ permissions:
   galaxycraft.enhance:
     default: true
   galaxycraft.rank:
+    default: true
+  galaxycraft.home:
+    default: true
+  galaxycraft.tpa:
+    default: true
+  galaxycraft.bank:
+    default: true
+  galaxycraft.sell:
     default: true

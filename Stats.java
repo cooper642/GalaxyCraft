@@ -122,7 +122,8 @@ public class Stats implements Listener {
         CustomItemDef cur = plugin.items().currency();
         if (cur != null) {
             for (Player p : Bukkit.getOnlinePlayers()) {
-                int n = count(p.getInventory().getContents(), cur.id()) + count(p.getEnderChest().getContents(), cur.id());
+                int n = count(p.getInventory().getContents(), cur.id()) + count(p.getEnderChest().getContents(), cur.id())
+                        + plugin.bank().banked(p.getUniqueId());
                 Entry e = get(p);
                 if (e.fragments != n) {
                     e.fragments = n;

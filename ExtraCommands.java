@@ -34,6 +34,9 @@ public class ExtraCommands implements TabExecutor {
             case "quests" -> plugin.quests().open(p);
             case "upgrades" -> plugin.upgrades().open(p);
             case "rank" -> plugin.ranks().show(p);
+            case "bank" -> plugin.bank().command(p, args);
+            case "sell" -> plugin.sell().command(p, args);
+            case "worth" -> plugin.sell().worth(p);
             case "enhance" -> plugin.enhancer().handle(p, args.length > 0 && args[0].equalsIgnoreCase("confirm"));
             case "bounty" -> {
                 if (args.length >= 2) plugin.bounties().place(p, args[0], args[1]);
@@ -70,6 +73,12 @@ public class ExtraCommands implements TabExecutor {
         }
         if (cmd.getName().equalsIgnoreCase("enhance") && args.length == 1 && "confirm".startsWith(args[0].toLowerCase())) {
             out.add("confirm");
+        }
+        if (cmd.getName().equalsIgnoreCase("bank") && args.length == 1) {
+            for (String s : List.of("deposit", "withdraw", "balance")) if (s.startsWith(args[0].toLowerCase())) out.add(s);
+        }
+        if (cmd.getName().equalsIgnoreCase("sell") && args.length == 1) {
+            for (String s : List.of("hand", "all")) if (s.startsWith(args[0].toLowerCase())) out.add(s);
         }
         if (cmd.getName().equalsIgnoreCase("ah") && args.length == 1) {
             for (String s : List.of("sell", "mine", "collect")) if (s.startsWith(args[0].toLowerCase())) out.add(s);

@@ -82,7 +82,7 @@ public class ShipUpgrades implements Listener {
         h.inventory = inv;
         for (int i = 0; i < 27; i++) inv.setItem(i, Gui.filler());
         CustomItemDef c = plugin.items().currency();
-        int have = c == null ? 0 : plugin.items().count(p.getInventory(), c.id());
+        int have = c == null ? 0 : plugin.bank().fragments(p);
         int slot = 11;
         for (Upgrade u : UPGRADES.values()) {
             int lvl = level(p, u.id());
@@ -126,7 +126,7 @@ public class ShipUpgrades implements Listener {
         }
         int cost = u.costs()[lvl];
         CustomItemDef c = plugin.items().currency();
-        if (c == null || !plugin.items().remove(p.getInventory(), c.id(), cost)) {
+        if (c == null || !plugin.bank().pay(p, cost)) {
             Text.msg(p, "&cYou need &b" + cost + " " + cur() + "&c for that upgrade.");
             p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
             return;

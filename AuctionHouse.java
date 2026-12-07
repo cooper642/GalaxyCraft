@@ -183,13 +183,13 @@ public class AuctionHouse implements Listener {
             Text.msg(p, "&cThe Auction House is closed (currency item missing).");
             return;
         }
-        int have = plugin.items().count(p.getInventory(), cur.id());
+        int have = plugin.bank().fragments(p);
         if (have < l.price()) {
             Text.msg(p, "&cYou need &b" + l.price() + " " + currencyName() + "&c (you have " + have + ").");
             p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
             return;
         }
-        if (!plugin.items().remove(p.getInventory(), cur.id(), l.price())) return;
+        if (!plugin.bank().pay(p, l.price())) return;
         listings.remove(id);
         Gui.give(p, l.item());
 
@@ -306,7 +306,7 @@ public class AuctionHouse implements Listener {
                 "&7See or take back your items"));
 
         CustomItemDef cur = plugin.items().currency();
-        int have = cur == null ? 0 : plugin.items().count(p.getInventory(), cur.id());
+        int have = cur == null ? 0 : plugin.bank().fragments(p);
         inv.setItem(49, Gui.item(cur == null ? Material.PRISMARINE_CRYSTALS : cur.material(), "&bYou have " + have + " " + currencyName(),
                 "&7To sell: hold an item and type", "&e/ah sell <price>",
                 "&7Sales tax: " + Text.num(taxPercent()) + "%  •  Listings last " + Gui.time(durationMs())));

@@ -74,11 +74,11 @@ public class Enhancer {
             return;
         }
         CustomItemDef c = plugin.items().currency();
-        if (c == null || plugin.items().count(inv, c.id()) < cost) {
+        if (c == null || plugin.bank().fragments(p) < cost) {
             Text.msg(p, "&cYou need &b" + cost + " " + cur() + "&c.");
             return;
         }
-        plugin.items().remove(inv, c.id(), cost);
+        plugin.bank().pay(p, cost);
         if (dupSlot >= 0) inv.setItem(dupSlot, null);
 
         int newLevel = lvl + 1;

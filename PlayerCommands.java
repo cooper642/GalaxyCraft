@@ -96,7 +96,7 @@ public class PlayerCommands implements TabExecutor {
             Text.msg(p, "&cThe forge is offline (currency item missing from items.yml).");
             return;
         }
-        int have = plugin.items().count(p.getInventory(), currency.id());
+        int have = plugin.bank().fragments(p);
         if (args.length == 0) {
             Text.msg(p, "&dStar Forge &7- you have &b" + have + " " + currency.name() + "s");
             for (CrateManager.CrateDef c : plugin.crates().all()) {
@@ -111,7 +111,7 @@ public class PlayerCommands implements TabExecutor {
             Text.msg(p, "&cThat crate can't be forged. Type /forge to see the list.");
             return;
         }
-        if (!plugin.items().remove(p.getInventory(), currency.id(), c.forgeCost())) {
+        if (!plugin.bank().pay(p, c.forgeCost())) {
             Text.msg(p, "&cYou need &b" + c.forgeCost() + " " + currency.name() + "s &c(you have " + have + ").");
             return;
         }

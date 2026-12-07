@@ -172,6 +172,10 @@ public class GalaxyCommand implements TabExecutor {
         s.sendMessage(Text.c("  &e/upgrades &7- permanent ship upgrades"));
         s.sendMessage(Text.c("  &e/enhance &7- upgrade the weapon or armor you're holding"));
         s.sendMessage(Text.c("  &e/rank &7- your rank and the next promotion"));
+        s.sendMessage(Text.c("  &e/sethome [name] &7/ &e/home [name] &7/ &e/homes &7- your homes"));
+        s.sendMessage(Text.c("  &e/tpa <player> &7/ &e/tpahere <player> &7- teleport requests"));
+        s.sendMessage(Text.c("  &e/bank &7- keep your Star Fragments safe"));
+        s.sendMessage(Text.c("  &e/sell &7[hand|all] - sell items for Star Fragments  \u2022  &e/worth &7- check a price"));
         s.sendMessage(Text.c("  &7Mounts: right-click a mount item to ride it"));
         if (s.hasPermission("galaxycraft.admin")) {
             s.sendMessage(Text.c("  &c/galaxy admin &7- switch planets, crates, commands & features on/off"));

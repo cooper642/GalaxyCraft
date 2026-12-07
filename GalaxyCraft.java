@@ -11,6 +11,8 @@ import dev.galaxycraft.commands.GalaxyCommand;
 import dev.galaxycraft.commands.PlayerCommands;
 import dev.galaxycraft.crates.CrateListener;
 import dev.galaxycraft.crates.CrateManager;
+import dev.galaxycraft.economy.Bank;
+import dev.galaxycraft.economy.SellManager;
 import dev.galaxycraft.items.ItemRegistry;
 import dev.galaxycraft.items.UniqueRegistry;
 import dev.galaxycraft.mounts.MountManager;
@@ -25,6 +27,7 @@ import dev.galaxycraft.planets.PlanetManager;
 import dev.galaxycraft.rewards.DailyRewards;
 import dev.galaxycraft.station.SpaceStation;
 import dev.galaxycraft.stats.Stats;
+import dev.galaxycraft.teleport.Teleports;
 import dev.galaxycraft.trade.TradeListener;
 import dev.galaxycraft.trade.TradeManager;
 import dev.galaxycraft.villagers.Recruiter;
@@ -71,6 +74,9 @@ public final class GalaxyCraft extends JavaPlugin {
     private Ranks ranks;
     private SafeZoneListener safeZones;
     private AdminPanel admin;
+    private Teleports teleports;
+    private Bank bank;
+    private SellManager sell;
 
     @Override
     public void onEnable() {
@@ -83,7 +89,7 @@ public final class GalaxyCraft extends JavaPlugin {
         // Create missing files, and add anything new from this version into existing ones
         // (new planets, bosses, items, crates, quests, settings) without touching your changes.
         for (String f : new String[]{"config.yml", "items.yml", "crates.yml", "bosses.yml", "mounts.yml",
-                "quests.yml", "weekly-quests.yml"}) {
+                "quests.yml", "weekly-quests.yml", "sell-prices.yml"}) {
             mergeDefaults(f);
         }
         reloadConfig();
@@ -109,6 +115,9 @@ public final class GalaxyCraft extends JavaPlugin {
         events = new PlanetEvents(this);
         ranks = new Ranks(this);
         safeZones = new SafeZoneListener(this);
+        teleports = new Teleports(this);
+        bank = new Bank(this);
+        sell = new SellManager(this);
         loadContent();
         station.load();
 
@@ -122,6 +131,9 @@ public final class GalaxyCraft extends JavaPlugin {
         pm.registerEvents(recruiter, this);
         pm.registerEvents(safeZones, this);
         pm.registerEvents(admin, this);
+        pm.registerEvents(teleports, this);
+        pm.registerEvents(bank, this);
+        pm.registerEvents(sell, this);
         pm.registerEvents(bosses, this);
         pm.registerEvents(station, this);
         pm.registerEvents(stats, this);
@@ -149,6 +161,12 @@ public final class GalaxyCraft extends JavaPlugin {
         register("upgrades", extra);
         register("enhance", extra);
         register("rank", extra);
+        register("bank", extra);
+        register("sell", extra);
+        register("worth", extra);
+        for (String c : new String[]{"sethome", "home", "delhome", "homes", "tpa", "tpahere", "tpaccept", "tpdeny"}) {
+            register(c, teleports);
+        }
 
         // Gear effects, planet gravity and oxygen - once per second.
         getServer().getScheduler().runTaskTimer(this, planets::tick, 20L, 20L);
@@ -160,6 +178,7 @@ public final class GalaxyCraft extends JavaPlugin {
         getServer().getScheduler().runTaskTimer(this, mounts::tick, 20L, 20L);
         getServer().getScheduler().runTaskTimer(this, quests::save, 600L, 600L);
         getServer().getScheduler().runTaskTimer(this, events::tick, 100L, 20L);
+        getServer().getScheduler().runTaskTimer(this, bank::save, 600L, 600L);
 
         getLogger().info("GalaxyCraft enabled - the galaxy awaits!");
     }
@@ -174,6 +193,7 @@ public final class GalaxyCraft extends JavaPlugin {
         if (mounts != null) mounts.removeAll();
         if (quests != null) quests.save();
         if (events != null) events.end(false);
+        if (bank != null) bank.save();
         if (uniques != null) uniques.save();
     }
 
@@ -185,6 +205,7 @@ public final class GalaxyCraft extends JavaPlugin {
         mounts.load();
         quests.load();
         ranks.load();
+        sell.load();
     }
 
     public void reloadAll() {
@@ -228,7 +249,8 @@ public final class GalaxyCraft extends JavaPlugin {
             getLogger().warning("Command /" + name + " missing from plugin.yml");
             return;
         }
-        TabExecutor e = AdminPanel.COMMANDS.containsKey(name) ? admin.guard(name, exec) : exec;
+        String sw = AdminPanel.switchFor(name);
+        TabExecutor e = sw != null ? admin.guard(sw, exec) : exec;
         cmd.setExecutor(e);
         cmd.setTabCompleter(e);
     }
@@ -261,4 +283,6 @@ public final class GalaxyCraft extends JavaPlugin {
     public Ranks ranks() { return ranks; }
     public SafeZoneListener safeZones() { return safeZones; }
     public AdminPanel admin() { return admin; }
+    public Bank bank() { return bank; }
+    public SellManager sell() { return sell; }
 }

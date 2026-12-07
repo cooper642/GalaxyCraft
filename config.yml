@@ -6,7 +6,7 @@
 currency-item: star_fragment
 
 economy:
-  # true = Star Fragments can ONLY be earned from quests (/quests).
+  # true = Star Fragments are earned from quests (/quests) and by selling items (/sell, with a daily limit).
   # Mobs, bosses, crates and /daily won't give them. Set to false to turn those back on.
   fragments-only-from-quests: true
 
@@ -120,6 +120,20 @@ villagers:
   prices:
     librarian: 64
     cleric: 48
+
+sell:
+  # The most Star Fragments one player can earn from /sell per day (0 = no limit).
+  # Keeps quests the main way to earn fragments, and stops farms flooding the economy.
+  daily-limit: 150
+
+homes:
+  # How many homes each player can set (admins get at least 20).
+  max: 3
+
+teleport:
+  # Seconds to stand still before /home and /tpa teleport you (moving or getting hurt cancels it).
+  warmup-seconds: 3
+  tpa-timeout-seconds: 60
 
 travel:
   cooldown-seconds: 30

@@ -88,7 +88,7 @@ public class Recruiter implements Listener {
         Inventory inv = Bukkit.createInventory(h, 18, Text.c("&2Villager Recruiter"));
         h.inventory = inv;
         CustomItemDef cur = plugin.items().currency();
-        int have = cur == null ? 0 : plugin.items().count(p.getInventory(), cur.id());
+        int have = cur == null ? 0 : plugin.bank().fragments(p);
         int slot = 0;
         for (Map.Entry<String, Material> e : JOBS.entrySet()) {
             String job = e.getKey();
@@ -124,7 +124,7 @@ public class Recruiter implements Listener {
         }
         CustomItemDef cur = plugin.items().currency();
         int cost = price(job);
-        if (cur == null || !plugin.items().remove(p.getInventory(), cur.id(), cost)) {
+        if (cur == null || !plugin.bank().pay(p, cost)) {
             Text.msg(p, "&cYou need &b" + cost + " " + currencyName() + "&c to recruit a " + Text.pretty(job) + ".");
             p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
             return;

@@ -89,8 +89,8 @@ public class Bounties implements Listener {
             return;
         }
         CustomItemDef c = plugin.items().currency();
-        if (c == null || !plugin.items().remove(p.getInventory(), c.id(), amount)) {
-            Text.msg(p, "&cYou don't have " + amount + " " + cur() + " in your inventory.");
+        if (c == null || !plugin.bank().pay(p, amount)) {
+            Text.msg(p, "&cYou don't have " + amount + " " + cur() + " (inventory + bank).");
             return;
         }
         int total = amounts.merge(target.getUniqueId(), amount, Integer::sum);
