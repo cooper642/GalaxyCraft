@@ -1,0 +1,122 @@
+# ============================================
+#  GalaxyCraft - planet bosses
+#
+#  A boss spawns near players on its planet every few minutes (only if nobody has killed
+#  the last one recently and at least one player is there).
+#
+#  entity:     Minecraft mob type (wither_skeleton, husk, enderman, ravager, ...)
+#  health / damage / scale / speed: boss stats (scale 3.0 = three times bigger)
+#  abilities:  FIREBALLS, SHOCKWAVE, MINIONS, LIGHTNING, LEAP, VOID_PULL
+#  minion:     mob spawned by the MINIONS ability
+#  drops:
+#    fragments:    Star Fragments dropped
+#    crates:       crate:chance  (1.0 = always)
+#    relic-chance: chance the top damage dealer receives an unclaimed ONE OF A KIND relic
+# ============================================
+bosses:
+
+  magma_titan:
+    planet: ember
+    name: "&c&lMagma Titan"
+    entity: wither_skeleton
+    health: 600
+    damage: 14
+    scale: 3.0
+    speed: 0.28
+    weapon: NETHERITE_SWORD
+    bar-color: RED
+    abilities: [FIREBALLS, SHOCKWAVE, MINIONS]
+    minion: magma_cube
+    spawn-every-minutes: 20
+    drops:
+      fragments: 60
+      crates: ["nebula_cache:1.0", "relic_vault:0.35"]
+      relic-chance: 0.10
+
+  lunar_colossus:
+    planet: lunara
+    name: "&f&lLunar Colossus"
+    entity: husk
+    health: 400
+    damage: 10
+    scale: 2.6
+    speed: 0.3
+    weapon: IRON_AXE
+    bar-color: WHITE
+    abilities: [LEAP, SHOCKWAVE, MINIONS]
+    minion: silverfish
+    spawn-every-minutes: 15
+    drops:
+      fragments: 35
+      crates: ["starter_pod:1.0", "nebula_cache:0.5"]
+      relic-chance: 0.03
+
+  void_wraith:
+    planet: void
+    name: "&5&lVoid Wraith"
+    entity: enderman
+    health: 900
+    damage: 16
+    scale: 2.2
+    speed: 0.32
+    bar-color: PURPLE
+    abilities: [LIGHTNING, VOID_PULL, MINIONS]
+    minion: endermite
+    spawn-every-minutes: 25
+    drops:
+      fragments: 100
+      crates: ["relic_vault:0.6", "nebula_cache:1.0"]
+      relic-chance: 0.15
+
+  abyssal_leviathan:
+    planet: aquaria
+    name: "&9&lAbyssal Leviathan"
+    entity: drowned
+    health: 700
+    damage: 14
+    scale: 3.0
+    speed: 0.3
+    weapon: TRIDENT
+    bar-color: BLUE
+    abilities: [VOID_PULL, LIGHTNING, MINIONS]
+    minion: drowned
+    spawn-every-minutes: 20
+    drops:
+      fragments: 70
+      crates: ["asteroid_cache:1.0", "comet_strongbox:0.6"]
+      relic-chance: 0.10
+
+  frost_sovereign:
+    planet: crystallis
+    name: "&b&lFrost Sovereign"
+    entity: stray
+    health: 800
+    damage: 15
+    scale: 2.8
+    speed: 0.3
+    weapon: BOW
+    bar-color: WHITE
+    abilities: [SHOCKWAVE, LIGHTNING, MINIONS]
+    minion: stray
+    spawn-every-minutes: 20
+    drops:
+      fragments: 80
+      crates: ["comet_strongbox:1.0", "relic_vault:0.3"]
+      relic-chance: 0.12
+
+  jungle_behemoth:
+    planet: verdantia
+    name: "&2&lJungle Behemoth"
+    entity: ravager
+    health: 1000
+    damage: 18
+    scale: 1.8
+    speed: 0.32
+    bar-color: GREEN
+    abilities: [LEAP, SHOCKWAVE, MINIONS]
+    minion: cave_spider
+    spawn-every-minutes: 25
+    drops:
+      fragments: 90
+      crates: ["comet_strongbox:1.0", "supernova_core:0.15"]
+      relic-chance: 0.15

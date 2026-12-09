@@ -1,0 +1,158 @@
+name: GalaxyCraft
+version: '${project.version}'
+main: dev.galaxycraft.GalaxyCraft
+api-version: '1.21'
+description: Explore the galaxy, open loot crates, trade and fight for one-of-a-kind gear.
+author: GalaxyCraft
+
+commands:
+  galaxy:
+    description: GalaxyCraft main/admin command
+    aliases: [gx, gc]
+    usage: /galaxy help
+  planet:
+    description: Open the star map or travel to a planet
+    aliases: [planets, starmap]
+    usage: /planet [list|travel <planet>]
+    permission: galaxycraft.planet
+  trade:
+    description: Trade safely with another player
+    usage: /trade <player> | /trade accept <player> | /trade deny <player>
+    permission: galaxycraft.trade
+  forge:
+    description: Forge loot crates from Star Fragments
+    usage: /forge [crate]
+    permission: galaxycraft.forge
+  mythics:
+    description: See every one-of-a-kind relic and who has it
+    aliases: [relics, uniques]
+    permission: galaxycraft.mythics
+  ah:
+    description: Auction House
+    aliases: [auction, auctionhouse]
+    usage: /ah | /ah sell <price> | /ah mine | /ah collect
+    permission: galaxycraft.auction
+  recruit:
+    description: Buy a villager with the job you want
+    aliases: [villagers]
+    permission: galaxycraft.recruit
+  station:
+    description: Go back to the Galaxy Station
+    aliases: [hub, spawn]
+    permission: galaxycraft.station
+  daily:
+    description: Claim your daily reward
+    permission: galaxycraft.daily
+  bounty:
+    description: See or place bounties
+    aliases: [bounties, wanted]
+    usage: /bounty | /bounty <player> <amount>
+    permission: galaxycraft.bounty
+  top:
+    description: Leaderboards
+    aliases: [leaderboard, leaderboards]
+    permission: galaxycraft.top
+  quests:
+    description: Your daily quests
+    aliases: [quest, q]
+    permission: galaxycraft.quests
+  upgrades:
+    description: Permanent ship upgrades
+    aliases: [ship]
+    permission: galaxycraft.upgrades
+  enhance:
+    description: Upgrade the weapon or armor you're holding
+    aliases: [enhanceitem, upgradeitem]
+    usage: /enhance | /enhance confirm
+    permission: galaxycraft.enhance
+  rank:
+    description: Your rank and the next promotion
+    aliases: [ranks]
+    permission: galaxycraft.rank
+  sethome:
+    description: Set a home where you're standing
+    usage: /sethome [name]
+    permission: galaxycraft.home
+  home:
+    description: Teleport to one of your homes
+    usage: /home [name]
+    permission: galaxycraft.home
+  delhome:
+    description: Delete a home
+    usage: /delhome <name>
+    permission: galaxycraft.home
+  homes:
+    description: List your homes
+    permission: galaxycraft.home
+  tpa:
+    description: Ask to teleport to a player
+    usage: /tpa <player>
+    permission: galaxycraft.tpa
+  tpahere:
+    description: Ask a player to teleport to you
+    usage: /tpahere <player>
+    permission: galaxycraft.tpa
+  tpaccept:
+    description: Accept a teleport request
+    aliases: [tpyes]
+    permission: galaxycraft.tpa
+  tpdeny:
+    description: Deny a teleport request
+    aliases: [tpno]
+    permission: galaxycraft.tpa
+  bank:
+    description: Keep your Star Fragments safe in the bank
+    usage: /bank [deposit|withdraw|balance] [amount|all]
+    aliases: [balance, bal]
+    permission: galaxycraft.bank
+  sell:
+    description: Sell items for Star Fragments
+    usage: /sell [hand|all]
+    permission: galaxycraft.sell
+  worth:
+    description: See what the item in your hand sells for
+    aliases: [price]
+    permission: galaxycraft.sell
+
+permissions:
+  galaxycraft.admin:
+    description: Give items/crates, reset uniques, reload configs
+    default: op
+  galaxycraft.planet:
+    default: true
+  galaxycraft.trade:
+    default: true
+  galaxycraft.forge:
+    default: true
+  galaxycraft.travel.bypasscooldown:
+    default: op
+  galaxycraft.mythics:
+    default: true
+  galaxycraft.auction:
+    default: true
+  galaxycraft.recruit:
+    default: true
+  galaxycraft.station:
+    default: true
+  galaxycraft.daily:
+    default: true
+  galaxycraft.bounty:
+    default: true
+  galaxycraft.top:
+    default: true
+  galaxycraft.quests:
+    default: true
+  galaxycraft.upgrades:
+    default: true
+  galaxycraft.enhance:
+    default: true
+  galaxycraft.rank:
+    default: true
+  galaxycraft.home:
+    default: true
+  galaxycraft.tpa:
+    default: true
+  galaxycraft.bank:
+    default: true
+  galaxycraft.sell:
+    default: true

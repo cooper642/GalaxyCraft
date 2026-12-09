@@ -1,0 +1,338 @@
+# ============================================
+#  GalaxyCraft - loot crates (cheapest to rarest)
+#
+#  Right-click a crate item to open it.
+#  forge-cost: Star Fragments needed to make one with /forge (0 = can't be forged)
+#  rewards:    item-id, amount, weight (higher weight = more common)
+#  Every crate can roll every MYTHIC (one of a kind) item. Rarer crates have much better odds.
+#  Mythics are skipped automatically once someone owns them.
+# ============================================
+crates:
+
+  starter_pod:
+    name: "&aSupply Pod"
+    material: CHEST
+    forge-cost: 16
+    description:
+      - "Basic supplies for new explorers."
+      - "&715 weapons inside"
+      - "&dMythic chance: up to 0.2%"
+    rewards:
+      # Common
+      - {item: scrap_blade, amount: 1, weight: 9000}
+      - {item: hull_breaker, amount: 1, weight: 9000}
+      - {item: spark_knife, amount: 1, weight: 9000}
+      - {item: cadet_bow, amount: 1, weight: 9000}
+      - {item: holo_baton, amount: 1, weight: 9000}
+      # Uncommon
+      - {item: plasma_cutter, amount: 1, weight: 4500}
+      - {item: static_axe, amount: 1, weight: 4500}
+      - {item: frost_shiv, amount: 1, weight: 4500}
+      - {item: pulse_bow, amount: 1, weight: 4500}
+      - {item: boarding_axe, amount: 1, weight: 4500}
+      - {item: rail_crossbow, amount: 1, weight: 4500}
+      # Rare
+      - {item: ion_blade, amount: 1, weight: 1200}
+      - {item: leech_blade, amount: 1, weight: 1200}
+      - {item: comet_spear, amount: 1, weight: 1200}
+      - {item: eclipse_katana, amount: 1, weight: 1200}
+      # Gear
+      - {item: star_fragment, amount: 8, weight: 12000}
+      - {item: oxygen_mask, amount: 1, weight: 9000}
+      - {item: astro_chestplate, amount: 1, weight: 3000}
+      # Mythic
+      - {item: singularity_edge, amount: 1, weight: 9}
+      - {item: quasar_longbow, amount: 1, weight: 9}
+      - {item: big_bang, amount: 1, weight: 9}
+      - {item: devourer_of_galaxies, amount: 1, weight: 9}
+      - {item: pulsar_trident, amount: 1, weight: 9}
+      - {item: starborn_katana, amount: 1, weight: 9}
+      - {item: crown_of_andromeda, amount: 1, weight: 9}
+      - {item: event_horizon_plate, amount: 1, weight: 9}
+      - {item: chronoblade, amount: 1, weight: 9}
+      - {item: eclipse_longbow, amount: 1, weight: 9}
+      - {item: starforge_hammer, amount: 1, weight: 9}
+      - {item: wormhole_dagger, amount: 1, weight: 9}
+      - {item: reaper_of_stars, amount: 1, weight: 9}
+      - {item: world_eater_pickaxe, amount: 1, weight: 9}
+      - {item: void_walker_helm, amount: 1, weight: 9}
+      - {item: comet_treads, amount: 1, weight: 9}
+      - {item: infinity_leggings, amount: 1, weight: 9}
+      - {item: comet_leviathan, amount: 1, weight: 9}
+
+  asteroid_cache:
+    name: "&7Asteroid Cache"
+    material: BARREL
+    forge-cost: 32
+    description:
+      - "Dug out of a drifting asteroid."
+      - "&715 weapons inside"
+      - "&dMythic chance: up to 0.5%"
+    rewards:
+      # Common
+      - {item: scrap_blade, amount: 1, weight: 6000}
+      - {item: hull_breaker, amount: 1, weight: 6000}
+      - {item: spark_knife, amount: 1, weight: 6000}
+      # Uncommon
+      - {item: plasma_cutter, amount: 1, weight: 5500}
+      - {item: static_axe, amount: 1, weight: 5500}
+      - {item: frost_shiv, amount: 1, weight: 5500}
+      - {item: pulse_bow, amount: 1, weight: 5500}
+      - {item: boarding_axe, amount: 1, weight: 5500}
+      - {item: rail_crossbow, amount: 1, weight: 5500}
+      # Rare
+      - {item: ion_blade, amount: 1, weight: 2800}
+      - {item: gravity_maul, amount: 1, weight: 2800}
+      - {item: eclipse_katana, amount: 1, weight: 2800}
+      - {item: comet_spear, amount: 1, weight: 2800}
+      - {item: leech_blade, amount: 1, weight: 2800}
+      - {item: starfall_bow, amount: 1, weight: 2800}
+      # Gear
+      - {item: star_fragment, amount: 12, weight: 9000}
+      - {item: oxygen_mask, amount: 1, weight: 6000}
+      - {item: astro_chestplate, amount: 1, weight: 4000}
+      - {item: gravity_boots, amount: 1, weight: 1200}
+      # Mounts
+      - {item: star_steed, amount: 1, weight: 600}
+      - {item: dune_crawler, amount: 1, weight: 600}
+      # Mythic
+      - {item: singularity_edge, amount: 1, weight: 27}
+      - {item: quasar_longbow, amount: 1, weight: 27}
+      - {item: big_bang, amount: 1, weight: 27}
+      - {item: devourer_of_galaxies, amount: 1, weight: 27}
+      - {item: pulsar_trident, amount: 1, weight: 27}
+      - {item: starborn_katana, amount: 1, weight: 27}
+      - {item: crown_of_andromeda, amount: 1, weight: 27}
+      - {item: event_horizon_plate, amount: 1, weight: 27}
+      - {item: chronoblade, amount: 1, weight: 27}
+      - {item: eclipse_longbow, amount: 1, weight: 27}
+      - {item: starforge_hammer, amount: 1, weight: 27}
+      - {item: wormhole_dagger, amount: 1, weight: 27}
+      - {item: reaper_of_stars, amount: 1, weight: 27}
+      - {item: world_eater_pickaxe, amount: 1, weight: 27}
+      - {item: void_walker_helm, amount: 1, weight: 27}
+      - {item: comet_treads, amount: 1, weight: 27}
+      - {item: infinity_leggings, amount: 1, weight: 27}
+      - {item: comet_leviathan, amount: 1, weight: 27}
+
+  nebula_cache:
+    name: "&5Nebula Cache"
+    material: ENDER_CHEST
+    forge-cost: 64
+    description:
+      - "Salvaged from a drifting nebula."
+      - "&715 weapons inside"
+      - "&dMythic chance: up to 1.2%"
+    rewards:
+      # Uncommon
+      - {item: plasma_cutter, amount: 1, weight: 5000}
+      - {item: frost_shiv, amount: 1, weight: 5000}
+      - {item: pulse_bow, amount: 1, weight: 5000}
+      # Rare
+      - {item: ion_blade, amount: 1, weight: 5200}
+      - {item: gravity_maul, amount: 1, weight: 5200}
+      - {item: eclipse_katana, amount: 1, weight: 5200}
+      - {item: comet_spear, amount: 1, weight: 5200}
+      - {item: leech_blade, amount: 1, weight: 5200}
+      - {item: starfall_bow, amount: 1, weight: 5200}
+      # Epic
+      - {item: cryo_saber, amount: 1, weight: 2600}
+      - {item: photon_bow, amount: 1, weight: 2600}
+      - {item: plasma_halberd, amount: 1, weight: 2600}
+      - {item: warp_dagger, amount: 1, weight: 2600}
+      - {item: thunderbolt_repeater, amount: 1, weight: 2600}
+      - {item: nova_mace, amount: 1, weight: 2600}
+      # Gear
+      - {item: star_fragment, amount: 24, weight: 7000}
+      - {item: astro_chestplate, amount: 1, weight: 4000}
+      - {item: gravity_boots, amount: 1, weight: 3000}
+      - {item: nova_helm, amount: 1, weight: 800}
+      - {item: dark_matter_pickaxe, amount: 1, weight: 600}
+      # Mounts
+      - {item: star_steed, amount: 1, weight: 800}
+      - {item: dune_crawler, amount: 1, weight: 600}
+      - {item: nebula_stallion, amount: 1, weight: 400}
+      - {item: meteor_runner, amount: 1, weight: 400}
+      # Mythic
+      - {item: singularity_edge, amount: 1, weight: 55}
+      - {item: quasar_longbow, amount: 1, weight: 55}
+      - {item: big_bang, amount: 1, weight: 55}
+      - {item: devourer_of_galaxies, amount: 1, weight: 55}
+      - {item: pulsar_trident, amount: 1, weight: 55}
+      - {item: starborn_katana, amount: 1, weight: 55}
+      - {item: crown_of_andromeda, amount: 1, weight: 55}
+      - {item: event_horizon_plate, amount: 1, weight: 55}
+      - {item: chronoblade, amount: 1, weight: 55}
+      - {item: eclipse_longbow, amount: 1, weight: 55}
+      - {item: starforge_hammer, amount: 1, weight: 55}
+      - {item: wormhole_dagger, amount: 1, weight: 55}
+      - {item: reaper_of_stars, amount: 1, weight: 55}
+      - {item: world_eater_pickaxe, amount: 1, weight: 55}
+      - {item: void_walker_helm, amount: 1, weight: 55}
+      - {item: comet_treads, amount: 1, weight: 55}
+      - {item: infinity_leggings, amount: 1, weight: 55}
+      - {item: comet_leviathan, amount: 1, weight: 55}
+
+  comet_strongbox:
+    name: "&b&lComet Strongbox"
+    material: CYAN_SHULKER_BOX
+    forge-cost: 128
+    description:
+      - "Rode a comet through three star systems."
+      - "&715 weapons inside"
+      - "&dMythic chance: up to 2.5%"
+    rewards:
+      # Rare
+      - {item: ion_blade, amount: 1, weight: 5500}
+      - {item: eclipse_katana, amount: 1, weight: 5500}
+      - {item: comet_spear, amount: 1, weight: 5500}
+      - {item: starfall_bow, amount: 1, weight: 5500}
+      # Epic
+      - {item: cryo_saber, amount: 1, weight: 5500}
+      - {item: photon_bow, amount: 1, weight: 5500}
+      - {item: plasma_halberd, amount: 1, weight: 5500}
+      - {item: warp_dagger, amount: 1, weight: 5500}
+      - {item: thunderbolt_repeater, amount: 1, weight: 5500}
+      - {item: nova_mace, amount: 1, weight: 5500}
+      # Legendary
+      - {item: nebula_reaver, amount: 1, weight: 1800}
+      - {item: sunforged_blade, amount: 1, weight: 1800}
+      - {item: aurora_longbow, amount: 1, weight: 1800}
+      - {item: stormcaller_trident, amount: 1, weight: 1800}
+      - {item: titan_mace, amount: 1, weight: 1800}
+      # Gear
+      - {item: star_fragment, amount: 32, weight: 6000}
+      - {item: gravity_boots, amount: 1, weight: 4000}
+      - {item: nova_helm, amount: 1, weight: 2000}
+      - {item: dark_matter_pickaxe, amount: 1, weight: 1500}
+      # Mounts
+      - {item: nebula_stallion, amount: 1, weight: 1200}
+      - {item: meteor_runner, amount: 1, weight: 1200}
+      - {item: void_steed, amount: 1, weight: 500}
+      # Mythic
+      - {item: singularity_edge, amount: 1, weight: 115}
+      - {item: quasar_longbow, amount: 1, weight: 115}
+      - {item: big_bang, amount: 1, weight: 115}
+      - {item: devourer_of_galaxies, amount: 1, weight: 115}
+      - {item: pulsar_trident, amount: 1, weight: 115}
+      - {item: starborn_katana, amount: 1, weight: 115}
+      - {item: crown_of_andromeda, amount: 1, weight: 115}
+      - {item: event_horizon_plate, amount: 1, weight: 115}
+      - {item: chronoblade, amount: 1, weight: 115}
+      - {item: eclipse_longbow, amount: 1, weight: 115}
+      - {item: starforge_hammer, amount: 1, weight: 115}
+      - {item: wormhole_dagger, amount: 1, weight: 115}
+      - {item: reaper_of_stars, amount: 1, weight: 115}
+      - {item: world_eater_pickaxe, amount: 1, weight: 115}
+      - {item: void_walker_helm, amount: 1, weight: 115}
+      - {item: comet_treads, amount: 1, weight: 115}
+      - {item: infinity_leggings, amount: 1, weight: 115}
+      - {item: comet_leviathan, amount: 1, weight: 115}
+
+  relic_vault:
+    name: "&d&lAncient Relic Vault"
+    material: PURPLE_SHULKER_BOX
+    forge-cost: 256
+    description:
+      - "Sealed by a long-dead civilisation."
+      - "&715 weapons inside"
+      - "&dMythic chance: up to 5.5%"
+    rewards:
+      # Rare
+      - {item: gravity_maul, amount: 1, weight: 3800}
+      - {item: leech_blade, amount: 1, weight: 3800}
+      - {item: starfall_bow, amount: 1, weight: 3800}
+      # Epic
+      - {item: cryo_saber, amount: 1, weight: 6000}
+      - {item: photon_bow, amount: 1, weight: 6000}
+      - {item: plasma_halberd, amount: 1, weight: 6000}
+      - {item: warp_dagger, amount: 1, weight: 6000}
+      - {item: thunderbolt_repeater, amount: 1, weight: 6000}
+      - {item: nova_mace, amount: 1, weight: 6000}
+      # Legendary
+      - {item: nebula_reaver, amount: 1, weight: 4200}
+      - {item: sunforged_blade, amount: 1, weight: 4200}
+      - {item: gravity_well, amount: 1, weight: 4200}
+      - {item: aurora_longbow, amount: 1, weight: 4200}
+      - {item: stormcaller_trident, amount: 1, weight: 4200}
+      - {item: titan_mace, amount: 1, weight: 4200}
+      # Gear
+      - {item: nova_helm, amount: 1, weight: 4000}
+      - {item: dark_matter_pickaxe, amount: 1, weight: 3500}
+      - {item: gravity_boots, amount: 1, weight: 3000}
+      # Mounts
+      - {item: nebula_stallion, amount: 1, weight: 1000}
+      - {item: void_steed, amount: 1, weight: 900}
+      - {item: star_cruiser, amount: 1, weight: 500}
+      # Mythic
+      - {item: singularity_edge, amount: 1, weight: 274}
+      - {item: quasar_longbow, amount: 1, weight: 274}
+      - {item: big_bang, amount: 1, weight: 274}
+      - {item: devourer_of_galaxies, amount: 1, weight: 274}
+      - {item: pulsar_trident, amount: 1, weight: 274}
+      - {item: starborn_katana, amount: 1, weight: 274}
+      - {item: crown_of_andromeda, amount: 1, weight: 274}
+      - {item: event_horizon_plate, amount: 1, weight: 274}
+      - {item: chronoblade, amount: 1, weight: 274}
+      - {item: eclipse_longbow, amount: 1, weight: 274}
+      - {item: starforge_hammer, amount: 1, weight: 274}
+      - {item: wormhole_dagger, amount: 1, weight: 274}
+      - {item: reaper_of_stars, amount: 1, weight: 274}
+      - {item: world_eater_pickaxe, amount: 1, weight: 274}
+      - {item: void_walker_helm, amount: 1, weight: 274}
+      - {item: comet_treads, amount: 1, weight: 274}
+      - {item: infinity_leggings, amount: 1, weight: 274}
+      - {item: comet_leviathan, amount: 1, weight: 274}
+
+  supernova_core:
+    name: "&6&l✦ Supernova Core ✦"
+    material: ORANGE_SHULKER_BOX
+    forge-cost: 512
+    description:
+      - "The last breath of an exploding star."
+      - "&715 weapons inside"
+      - "&dMythic chance: up to 9.3%"
+    rewards:
+      # Epic
+      - {item: cryo_saber, amount: 1, weight: 5000}
+      - {item: photon_bow, amount: 1, weight: 5000}
+      - {item: plasma_halberd, amount: 1, weight: 5000}
+      - {item: warp_dagger, amount: 1, weight: 5000}
+      - {item: thunderbolt_repeater, amount: 1, weight: 5000}
+      - {item: nova_mace, amount: 1, weight: 5000}
+      # Legendary
+      - {item: nebula_reaver, amount: 1, weight: 6000}
+      - {item: sunforged_blade, amount: 1, weight: 6000}
+      - {item: gravity_well, amount: 1, weight: 6000}
+      - {item: aurora_longbow, amount: 1, weight: 6000}
+      - {item: stormcaller_trident, amount: 1, weight: 6000}
+      - {item: titan_mace, amount: 1, weight: 6000}
+      - {item: quantum_splitter, amount: 1, weight: 6000}
+      - {item: plasma_repeater, amount: 1, weight: 6000}
+      - {item: dark_star_mace, amount: 1, weight: 6000}
+      # Gear
+      - {item: star_fragment, amount: 64, weight: 5000}
+      - {item: nova_helm, amount: 1, weight: 4000}
+      - {item: dark_matter_pickaxe, amount: 1, weight: 4000}
+      # Mounts
+      - {item: void_steed, amount: 1, weight: 1500}
+      - {item: star_cruiser, amount: 1, weight: 1200}
+      # Mythic
+      - {item: singularity_edge, amount: 1, weight: 571}
+      - {item: quasar_longbow, amount: 1, weight: 571}
+      - {item: big_bang, amount: 1, weight: 571}
+      - {item: devourer_of_galaxies, amount: 1, weight: 571}
+      - {item: pulsar_trident, amount: 1, weight: 571}
+      - {item: starborn_katana, amount: 1, weight: 571}
+      - {item: crown_of_andromeda, amount: 1, weight: 571}
+      - {item: event_horizon_plate, amount: 1, weight: 571}
+      - {item: chronoblade, amount: 1, weight: 571}
+      - {item: eclipse_longbow, amount: 1, weight: 571}
+      - {item: starforge_hammer, amount: 1, weight: 571}
+      - {item: wormhole_dagger, amount: 1, weight: 571}
+      - {item: reaper_of_stars, amount: 1, weight: 571}
+      - {item: world_eater_pickaxe, amount: 1, weight: 571}
+      - {item: void_walker_helm, amount: 1, weight: 571}
+      - {item: comet_treads, amount: 1, weight: 571}
+      - {item: infinity_leggings, amount: 1, weight: 571}
+      - {item: comet_leviathan, amount: 1, weight: 571}
