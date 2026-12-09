@@ -4,7 +4,7 @@ A Paper/Spigot plugin for a galaxy-exploration Minecraft server: warp between pl
 collect custom gear (including **one-of-a-kind** items that only one player can own), trade safely, and
 fight other players for their gear.
 
-**Server:** Paper (recommended) or Spigot, Minecraft **1.21.4+**, Java 21.
+**Server:** Paper 26.3 (tested) or newer, Java 25 on the server. The plugin itself builds with Java 21.
 
 ---
 
@@ -17,7 +17,7 @@ cd GalaxyCraft
 mvn package
 ```
 
-The plugin appears at `target/GalaxyCraft-0.8.0.jar`.
+The plugin appears at `target/GalaxyCraft-0.8.2.jar`.
 
 **No Java/Maven on your computer?** Push this folder to a GitHub repository. The included workflow
 (`.github/workflows/build.yml`) builds it automatically. Open the **Actions** tab, click the latest run,
@@ -27,7 +27,7 @@ IntelliJ IDEA (free Community edition) also works: *Open* the folder, then run *
 
 ## 2. Install
 
-1. Put `GalaxyCraft-0.8.0.jar` in your server's `plugins/` folder.
+1. Put `GalaxyCraft-0.8.2.jar` in your server's `plugins/` folder.
 2. Start the server once. It creates `plugins/GalaxyCraft/` with `config.yml`, `items.yml` and `crates.yml`.
 3. Edit those files however you like, then run `/galaxy reload` (or restart).
 

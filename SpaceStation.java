@@ -62,6 +62,8 @@ public class SpaceStation implements Listener {
     private final Map<String, String> pads = new HashMap<>(); // "x,y,z" of pressure plate -> planet id
     private final Map<java.util.UUID, Long> padUse = new HashMap<>();
     private World world;
+    /** Changes every rebuild. Floating text from any other build is old and gets removed. */
+    private String buildId = "";
 
     public SpaceStation(GalaxyCraft plugin) {
         this.plugin = plugin;
@@ -101,7 +103,9 @@ public class SpaceStation implements Listener {
         world.setSpawnLocation(0, FLOOR_Y + 1, 0);
         world.setTime(18000);
         YamlConfiguration y = YamlConfiguration.loadConfiguration(file);
-        if (!y.getBoolean("built", false)) {
+        buildId = y.getString("build-id", "");
+        if (!y.getBoolean("built", false) || buildId.isEmpty()) {
+            // First start, or a station from before build IDs existed: build it fresh.
             build();
         } else {
             pads.clear();
@@ -112,15 +116,46 @@ public class SpaceStation implements Listener {
             // New planets were added (or some removed): rebuild so every planet has a launch pad.
             if (pads.size() != plugin.planets().all().size()) build();
         }
+        // Entities load a moment after the world, so check again shortly for old floating text.
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (world != null) removeOldLabels(world.getEntities());
+        }, 60L);
+    }
+
+    /** Is this one of the station's floating text labels (from any build)? */
+    private boolean isStationLabel(Entity e) {
+        return e.getPersistentDataContainer().has(keyDisplay, PersistentDataType.STRING)
+                || e.getPersistentDataContainer().has(keyDisplay, PersistentDataType.BYTE);
+    }
+
+    /** Removes floating text left over from earlier builds (these caused the doubled-up text). */
+    private int removeOldLabels(Iterable<? extends Entity> entities) {
+        int removed = 0;
+        for (Entity e : entities) {
+            if (!isStationLabel(e)) continue;
+            String id = e.getPersistentDataContainer().get(keyDisplay, PersistentDataType.STRING);
+            if (id == null || !id.equals(buildId)) {
+                e.remove();
+                removed++;
+            }
+        }
+        if (removed > 0) plugin.getLogger().info("Removed " + removed + " old station label(s).");
+        return removed;
+    }
+
+    /** Catches old labels in chunks that load later (e.g. when the first player arrives). */
+    @EventHandler
+    public void onEntitiesLoad(org.bukkit.event.world.EntitiesLoadEvent e) {
+        if (isStationWorld(e.getWorld())) removeOldLabels(e.getEntities());
     }
 
     /** Builds (or rebuilds) the platform, launch pads and floating signs. */
     public void build() {
         if (world == null) return;
-        // Clear old build and old floating text
-        for (Entity e : world.getEntities()) {
-            if (e.getPersistentDataContainer().has(keyDisplay, PersistentDataType.BYTE)) e.remove();
-        }
+        // New build ID: every label from before this moment now counts as old and gets cleaned up,
+        // even ones in chunks that aren't loaded yet (they're removed as soon as they load).
+        buildId = Long.toString(System.currentTimeMillis(), 36);
+        removeOldLabels(world.getEntities());
         for (int x = -RADIUS - 2; x <= RADIUS + 2; x++) {
             for (int z = -RADIUS - 2; z <= RADIUS + 2; z++) {
                 for (int yy = FLOOR_Y - 1; yy <= FLOOR_Y + 4; yy++) world.getBlockAt(x, yy, z).setType(Material.AIR, false);
@@ -166,6 +201,7 @@ public class SpaceStation implements Listener {
 
         YamlConfiguration y = new YamlConfiguration();
         y.set("built", true);
+        y.set("build-id", buildId);
         List<String> lines = new ArrayList<>();
         for (Map.Entry<String, String> e : pads.entrySet()) lines.add(e.getKey() + "=" + e.getValue());
         y.set("pads", lines);
@@ -182,7 +218,7 @@ public class SpaceStation implements Listener {
         d.setText(Text.c(text));
         d.setBillboard(Display.Billboard.CENTER);
         d.setPersistent(true);
-        d.getPersistentDataContainer().set(keyDisplay, PersistentDataType.BYTE, (byte) 1);
+        d.getPersistentDataContainer().set(keyDisplay, PersistentDataType.STRING, buildId);
     }
 
     // ------------------------------------------------------------------ teleporting

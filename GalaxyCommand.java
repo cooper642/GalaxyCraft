@@ -156,28 +156,44 @@ public class GalaxyCommand implements TabExecutor {
         Text.msg(sender, "Gave " + amount + "x " + c.name() + " &7to " + target.getName() + ".");
     }
 
+    /** Player commands for the help list: on/off switch, permission, text. */
+    private static final String[][] HELP = {
+            {"planet", "galaxycraft.planet", "&e/planet &7- open the star map and warp to planets"},
+            {"station", "galaxycraft.station", "&e/station &7- back to the Galaxy Station"},
+            {"quests", "galaxycraft.quests", "&e/quests &7- your daily and weekly quests"},
+            {"daily", "galaxycraft.daily", "&e/daily &7- claim your daily reward"},
+            {"rank", "galaxycraft.rank", "&e/rank &7- your rank and the next promotion"},
+            {"forge", "galaxycraft.forge", "&e/forge [crate] &7- turn Star Fragments into loot crates"},
+            {"bank", "galaxycraft.bank", "&e/bank &7- keep your Star Fragments safe"},
+            {"sell", "galaxycraft.sell", "&e/sell &7[hand|all] - sell items for Star Fragments  \u2022  &e/worth &7- check a price"},
+            {"trade", "galaxycraft.trade", "&e/trade <player> &7- trade safely with another player"},
+            {"ah", "galaxycraft.auction", "&e/ah &7- Auction House (&e/ah sell <price>&7 to sell)"},
+            {"bounty", "galaxycraft.bounty", "&e/bounty [player amount] &7- see or place bounties"},
+            {"upgrades", "galaxycraft.upgrades", "&e/upgrades &7- permanent ship upgrades"},
+            {"enhance", "galaxycraft.enhance", "&e/enhance &7- upgrade the weapon or armor you're holding"},
+            {"recruit", "galaxycraft.recruit", "&e/recruit &7- buy a villager with the job you want"},
+            {"mythics", "galaxycraft.mythics", "&e/mythics &7- see every one-of-a-kind relic and who has it"},
+            {"home", "galaxycraft.home", "&e/sethome [name] &7/ &e/home [name] &7/ &e/homes &7- your homes"},
+            {"tpa", "galaxycraft.tpa", "&e/tpa <player> &7/ &e/tpahere <player> &7- teleport requests"},
+            {"top", "galaxycraft.top", "&e/top &7- leaderboards"},
+    };
+
     private void help(CommandSender s) {
         Text.msg(s, "&d&lGalaxyCraft");
-        s.sendMessage(Text.c("  &e/planet &7- open the star map and warp to planets"));
-        s.sendMessage(Text.c("  &e/trade <player> &7- trade safely with another player"));
-        s.sendMessage(Text.c("  &e/forge [crate] &7- turn Star Fragments into loot crates"));
-        s.sendMessage(Text.c("  &e/ah &7- Auction House (&e/ah sell <price>&7 to sell)"));
-        s.sendMessage(Text.c("  &e/mythics &7- see every one-of-a-kind relic and who has it"));
-        s.sendMessage(Text.c("  &e/recruit &7- buy a villager with the job you want"));
-        s.sendMessage(Text.c("  &e/station &7- back to the Galaxy Station"));
-        s.sendMessage(Text.c("  &e/daily &7- claim your daily reward"));
-        s.sendMessage(Text.c("  &e/bounty [player amount] &7- see or place bounties"));
-        s.sendMessage(Text.c("  &e/top &7- leaderboards"));
-        s.sendMessage(Text.c("  &e/quests &7- your daily and weekly quests"));
-        s.sendMessage(Text.c("  &e/upgrades &7- permanent ship upgrades"));
-        s.sendMessage(Text.c("  &e/enhance &7- upgrade the weapon or armor you're holding"));
-        s.sendMessage(Text.c("  &e/rank &7- your rank and the next promotion"));
-        s.sendMessage(Text.c("  &e/sethome [name] &7/ &e/home [name] &7/ &e/homes &7- your homes"));
-        s.sendMessage(Text.c("  &e/tpa <player> &7/ &e/tpahere <player> &7- teleport requests"));
-        s.sendMessage(Text.c("  &e/bank &7- keep your Star Fragments safe"));
-        s.sendMessage(Text.c("  &e/sell &7[hand|all] - sell items for Star Fragments  \u2022  &e/worth &7- check a price"));
-        s.sendMessage(Text.c("  &7Mounts: right-click a mount item to ride it"));
-        if (s.hasPermission("galaxycraft.admin")) {
+        boolean admin = s.hasPermission("galaxycraft.admin");
+        int shown = 0;
+        for (String[] h : HELP) {
+            // Only list commands that are switched on in /galaxy admin and that this player is allowed to use.
+            if (!plugin.admin().commandOn(h[0]) || !s.hasPermission(h[1])) continue;
+            s.sendMessage(Text.c("  " + h[2]));
+            shown++;
+        }
+        if (plugin.admin().featureOn("mounts")) s.sendMessage(Text.c("  &7Mounts: right-click a mount item to ride it"));
+        if (shown == 0) s.sendMessage(Text.c("  &7No player commands are switched on right now."));
+        if (admin) {
+            int off = 0;
+            for (String[] h : HELP) if (!plugin.admin().commandOn(h[0])) off++;
+            if (off > 0) s.sendMessage(Text.c("  &8(" + off + " command" + (off == 1 ? " is" : "s are") + " switched off and hidden from players - see /galaxy admin)"));
             s.sendMessage(Text.c("  &c/galaxy admin &7- switch planets, crates, commands & features on/off"));
             s.sendMessage(Text.c("  &c/galaxy give <player> <item> [amount]"));
             s.sendMessage(Text.c("  &c/galaxy crate <player> <crate> [amount]"));

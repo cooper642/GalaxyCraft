@@ -6,7 +6,7 @@
 
     <groupId>dev.galaxycraft</groupId>
     <artifactId>GalaxyCraft</artifactId>
-    <version>0.8.0</version>
+    <version>0.8.2</version>
     <packaging>jar</packaging>
     <name>GalaxyCraft</name>
 
