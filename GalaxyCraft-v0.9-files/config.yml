@@ -1,0 +1,280 @@
+# ============================================
+#  GalaxyCraft - main configuration
+# ============================================
+
+# The item id (from items.yml) used as currency for /forge, /ah, /recruit and bounties.
+currency-item: star_fragment
+
+economy:
+  # true = Star Fragments are earned from quests (/quests) and by selling items (/sell, with a daily limit).
+  # Mobs, bosses, crates and /daily won't give them. Set to false to turn those back on.
+  fragments-only-from-quests: true
+
+combat:
+  # Each point of "defense" on custom armor reduces incoming damage by this many percent.
+  defense-percent-per-point: 3.0
+  # Defense reduction never goes above this percent.
+  max-defense-percent: 60.0
+
+pvp:
+  # When a player kills another player, some of the victim's custom gear can be taken.
+  # (Only matters when keepInventory is ON - with it off, everything drops anyway.)
+  steal-enabled: true
+  # One-of-a-kind items ALWAYS drop when their holder is killed by a player.
+  always-drop-uniques: true
+  # Chance (0.0 - 1.0) that each other custom item of at least steal-min-rarity drops.
+  steal-chance: 0.25
+  steal-min-rarity: RARE
+  # Announce to the server when a one-of-a-kind item changes hands in PvP.
+  announce-uniques: true
+
+crates:
+  # Rewards of this rarity or better are announced to the whole server.
+  broadcast-min-rarity: EPIC
+
+trade:
+  # Max distance between players to start a trade (-1 = any distance, any world).
+  max-distance: 25
+  request-timeout-seconds: 60
+
+safe-zones:
+  # Worlds where players can't hurt each other. The Galaxy Station is always safe.
+  # "world" is Terra Prime (your main world).
+  worlds: [world]
+  # After a PvP hit, players can't warp away (/station, /planet, launch pads) for this long.
+  combat-tag-seconds: 10
+
+station:
+  enabled: true
+  world: galaxy_station
+  # Send players to the station when they die (unless they have a bed or respawn anchor).
+  respawn-here: true
+
+daily:
+  # Crate given each day while fragments only come from quests.
+  crate: starter_pod
+  # Fragments given each day when fragments-only-from-quests is false.
+  fragments: 5
+  # Extra fragments for each day in a row.
+  bonus-per-streak-day: 2
+  max-fragments: 25
+  # A free crate every N days in a row.
+  crate-every-days: 7
+  streak-crate: nebula_cache
+
+quests:
+  # How many random quests each player gets per day (from quests.yml).
+  per-day: 3
+  # Bonus for finishing all of today's quests.
+  bonus-fragments: 20
+  bonus-crate: nebula_cache
+  # Weekly quests (from weekly-quests.yml), new every Monday.
+  weekly-per-week: 3
+  weekly-bonus-fragments: 150
+  weekly-bonus-crate: relic_vault
+
+events:
+  enabled: true
+  # A random event (meteor shower, double quests, boss rush, gravity storm) happens this often.
+  every-minutes: 40
+  planet-event-minutes: 4
+  double-quests-minutes: 30
+  # Crates that fall during a meteor shower (crate:weight).
+  meteor-crates: ["starter_pod:70", "asteroid_cache:25", "nebula_cache:5"]
+
+enhance:
+  max-level: 5
+  # Star Fragments per level for normal items (also needs a second copy of the item).
+  cost-per-level: 15
+  # Star Fragments per level for one-of-a-kind items (no second copy needed).
+  mythic-cost-per-level: 100
+
+# Ranks are earned by completing quests. Each promotion gives a reward.
+ranks:
+  - {name: "Cadet", prefix: "&7[Cadet]", quests: 0}
+  - {name: "Ensign", prefix: "&a[Ensign]", quests: 10, fragments: 25, crate: asteroid_cache}
+  - {name: "Lieutenant", prefix: "&2[Lieutenant]", quests: 30, fragments: 50, crate: nebula_cache}
+  - {name: "Commander", prefix: "&b[Commander]", quests: 60, fragments: 75, crate: comet_strongbox}
+  - {name: "Captain", prefix: "&9[Captain]", quests: 100, fragments: 100, crate: comet_strongbox}
+  - {name: "Commodore", prefix: "&5[Commodore]", quests: 160, fragments: 150, crate: relic_vault}
+  - {name: "Admiral", prefix: "&6[Admiral]", quests: 250, fragments: 250, crate: supernova_core}
+  - {name: "Galactic Legend", prefix: "&d&l[Legend]", quests: 400, fragments: 400, crate: supernova_core}
+
+bounty:
+  minimum: 10
+
+auction:
+  # Most items one player can have listed at once.
+  max-listings: 5
+  # Hours before an unsold item is returned to its seller.
+  duration-hours: 48
+  # Percent of each sale that disappears (keeps Star Fragments valuable). 0 = no tax.
+  tax-percent: 5
+  max-price: 100000
+
+villagers:
+  enabled: true
+  # Star Fragments to recruit a villager with /recruit.
+  price: 32
+  # Different price for specific jobs:
+  prices:
+    librarian: 64
+    cleric: 48
+
+sell:
+  # The most Star Fragments one player can earn from /sell per day (0 = no limit).
+  # Keeps quests the main way to earn fragments, and stops farms flooding the economy.
+  daily-limit: 150
+
+homes:
+  # How many homes each player can set (admins get at least 20).
+  max: 3
+
+teleport:
+  # Seconds to stand still before /home and /tpa teleport you (moving or getting hurt cancels it).
+  warmup-seconds: 3
+  tpa-timeout-seconds: 60
+
+travel:
+  cooldown-seconds: 30
+  # Create all planet worlds when the server starts (slower startup, faster first travel).
+  preload-planets: false
+
+oxygen:
+  # Damage dealt every interval to players on airless planets without an oxygen-sealed helmet.
+  damage: 2.0
+  interval-seconds: 2
+
+# --------------------------------------------
+#  PLANETS
+#  world:        world folder name (created automatically if it doesn't exist)
+#  environment:  NORMAL, NETHER or THE_END
+#  radius:       players land at a random spot within this many blocks of 0,0 (0 = world spawn)
+#  breathable:   false = players need gear with "oxygen: true" or they suffocate
+#  effects:      potion effects everyone on the planet gets (name:level, level starts at 0)
+#  discovery-crate: crate given the first time a player lands here
+#  mob-crate / mob-crate-chance: crate dropped by mobs killed on this planet
+#  fragments:    Star Fragments dropped by mobs killed on this planet (min-max)
+# --------------------------------------------
+planets:
+  terra:
+    display: "&aTerra Prime"
+    icon: GRASS_BLOCK
+    world: world
+    environment: NORMAL
+    radius: 0
+    breathable: true
+    effects: []
+    description:
+      - "Humanity's home world."
+      - "Safe, green, and boring."
+    discovery-crate: ""
+    mob-crate: ""
+    mob-crate-chance: 0.0
+    fragments: "0-0"
+
+  lunara:
+    display: "&fLunara"
+    icon: END_STONE
+    world: planet_lunara
+    environment: NORMAL
+    seed: 7777
+    radius: 1500
+    breathable: false
+    effects:
+      - "jump_boost:2"
+      - "slow_falling:0"
+    description:
+      - "A low-gravity moon with no air."
+      - "&cBring an oxygen-sealed helmet!"
+    discovery-crate: starter_pod
+    mob-crate: starter_pod
+    mob-crate-chance: 0.03
+    fragments: "1-2"
+
+  ember:
+    display: "&cEmber-9"
+    icon: MAGMA_BLOCK
+    world: planet_ember
+    environment: NETHER
+    radius: 400
+    breathable: true
+    effects: []
+    description:
+      - "A molten world of fire and ash."
+      - "Its creatures guard rare loot."
+    discovery-crate: nebula_cache
+    mob-crate: nebula_cache
+    mob-crate-chance: 0.02
+    fragments: "1-3"
+
+  void:
+    display: "&5The Void Expanse"
+    icon: OBSIDIAN
+    world: planet_void
+    environment: THE_END
+    radius: 60
+    breathable: false
+    effects:
+      - "jump_boost:1"
+    description:
+      - "The edge of the galaxy."
+      - "Ancient relics drift in the dark."
+      - "&cBring an oxygen-sealed helmet!"
+    discovery-crate: nebula_cache
+    mob-crate: relic_vault
+    mob-crate-chance: 0.005
+    fragments: "2-5"
+
+  aquaria:
+    display: "&9Aquaria"
+    icon: HEART_OF_THE_SEA
+    world: planet_aquaria
+    environment: NORMAL
+    biome: warm_ocean
+    radius: 1200
+    breathable: true
+    effects:
+      - "water_breathing:0"
+      - "dolphins_grace:0"
+    description:
+      - "A water world of coral reefs."
+      - "Everyone can breathe underwater here."
+    discovery-crate: asteroid_cache
+    mob-crate: asteroid_cache
+    mob-crate-chance: 0.03
+    fragments: "1-3"
+
+  crystallis:
+    display: "&bCrystallis"
+    icon: AMETHYST_CLUSTER
+    world: planet_crystallis
+    environment: NORMAL
+    biome: ice_spikes
+    radius: 1200
+    breathable: false
+    effects: []
+    description:
+      - "A frozen world of crystal spires."
+      - "&cBring an oxygen-sealed helmet!"
+    discovery-crate: comet_strongbox
+    mob-crate: nebula_cache
+    mob-crate-chance: 0.02
+    fragments: "1-3"
+
+  verdantia:
+    display: "&2Verdantia"
+    icon: MOSS_BLOCK
+    world: planet_verdantia
+    environment: NORMAL
+    biome: jungle
+    radius: 1200
+    breathable: true
+    effects: []
+    description:
+      - "An overgrown jungle world."
+      - "Something huge stomps through the trees."
+    discovery-crate: nebula_cache
+    mob-crate: comet_strongbox
+    mob-crate-chance: 0.01
+    fragments: "1-3"

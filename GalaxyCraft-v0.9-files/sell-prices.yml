@@ -1,0 +1,122 @@
+# ============================================
+#  GalaxyCraft - what items sell for with /sell, in STAR FRAGMENTS per item
+#
+#  Prices are low on purpose: quests are the main way to earn Star Fragments.
+#  Part-fragments are saved in your bank until they add up to a whole one.
+#  Every item can be sold. Items not listed sell for "default-price".
+#  "*" works as a wildcard, e.g. "*_LOG" matches every kind of log.
+#  Tools, weapons and armor not listed are priced by material and how damaged they are.
+#  Star Fragments, ONE OF A KIND items and shulker boxes/bundles can't be sold.
+#  Set an item to 0 to stop it being sold.
+#  The daily selling limit is in config.yml (sell: daily-limit).
+# ============================================
+default-price: 0.005
+
+# Custom GalaxyCraft gear sells by rarity (+50% per /enhance level).
+custom-rarity-prices:
+  COMMON: 0.5
+  UNCOMMON: 1
+  RARE: 3
+  EPIC: 8
+  LEGENDARY: 20
+
+# Crates sell for this share of their /forge cost (0.2 = 20%).
+crate-value: 0.2
+
+# Tools, weapons and armor (when not listed below): fragments for a brand-new one, by material.
+gear-tiers:
+  WOODEN: 0.01
+  STONE: 0.02
+  LEATHER: 0.05
+  GOLDEN: 0.2
+  IRON: 0.2
+  CHAINMAIL: 0.25
+  DIAMOND: 1.5
+  NETHERITE: 10
+
+prices:
+  # Cheap blocks (about 64 = 1 fragment)
+  DIRT: 0.01
+  GRASS_BLOCK: 0.015
+  COBBLESTONE: 0.015
+  COBBLED_DEEPSLATE: 0.015
+  STONE: 0.015
+  DEEPSLATE: 0.015
+  ANDESITE: 0.015
+  DIORITE: 0.015
+  GRANITE: 0.015
+  TUFF: 0.015
+  NETHERRACK: 0.01
+  SAND: 0.015
+  RED_SAND: 0.015
+  GRAVEL: 0.015
+  END_STONE: 0.02
+  "*_PLANKS": 0.008
+  "*_LOG": 0.03
+  "*_STEM": 0.03
+  # Farming
+  WHEAT: 0.02
+  CARROT: 0.015
+  POTATO: 0.015
+  BEETROOT: 0.015
+  MELON_SLICE: 0.008
+  PUMPKIN: 0.03
+  SUGAR_CANE: 0.015
+  CACTUS: 0.015
+  BAMBOO: 0.005
+  KELP: 0.005
+  EGG: 0.01
+  # Mob drops
+  ROTTEN_FLESH: 0.01
+  BONE: 0.02
+  STRING: 0.02
+  SPIDER_EYE: 0.03
+  GUNPOWDER: 0.04
+  ARROW: 0.01
+  LEATHER: 0.04
+  FEATHER: 0.01
+  SLIME_BALL: 0.05
+  ENDER_PEARL: 0.15
+  BLAZE_ROD: 0.15
+  GHAST_TEAR: 0.5
+  PHANTOM_MEMBRANE: 0.2
+  SHULKER_SHELL: 1
+  TOTEM_OF_UNDYING: 3
+  # Ores and minerals (1 diamond = 1 fragment)
+  COAL: 0.03
+  RAW_COPPER: 0.015
+  COPPER_INGOT: 0.02
+  RAW_IRON: 0.06
+  IRON_INGOT: 0.08
+  RAW_GOLD: 0.08
+  GOLD_INGOT: 0.1
+  REDSTONE: 0.02
+  LAPIS_LAZULI: 0.03
+  QUARTZ: 0.03
+  AMETHYST_SHARD: 0.05
+  EMERALD: 0.5
+  DIAMOND: 1
+  ANCIENT_DEBRIS: 2.5
+  NETHERITE_SCRAP: 2.5
+  NETHERITE_INGOT: 10
+  # Blocks of minerals
+  COAL_BLOCK: 0.27
+  IRON_BLOCK: 0.72
+  GOLD_BLOCK: 0.9
+  REDSTONE_BLOCK: 0.18
+  LAPIS_BLOCK: 0.27
+  EMERALD_BLOCK: 4.5
+  DIAMOND_BLOCK: 9
+  NETHERITE_BLOCK: 90
+  # Rare treasure
+  GOLDEN_APPLE: 0.8
+  ENCHANTED_GOLDEN_APPLE: 10
+  NETHER_STAR: 15
+  HEART_OF_THE_SEA: 5
+  TRIDENT: 5
+  ELYTRA: 20
+  DRAGON_EGG: 50
+  # Things that shouldn't be sold (0 = can't sell)
+  BEDROCK: 0
+  COMMAND_BLOCK: 0
+  BARRIER: 0
